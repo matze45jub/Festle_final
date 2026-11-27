@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>🎊 JBO feiert mit Freunden ♥️ </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+            
+    .footer-message i {
+      position: left;
+      margin-right: 5px;
+      top: 0;
+      left: 0;
+      font-size: 14px;
+      color: #101A4B;
+    }
+    
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .header, .header *,
+      #orderTable, #orderTable * {
+        visibility: visible;
+      }
+      
+        .header {
+            background: linear-gradient(to bottom, #D8D8D8, #585858);
+            position: relative;
+  text-align: center;
+  padding-top: 1px;
+            background-color: #f0f0f0;
+      padding: 1px;
+      
+    }
+        
+h1 {
+  background-image: linear-gradient(to right, #FF0000, #FF0000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #FF0000;
+  display: inline-block;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  h1 {
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+
+.info-text {
+  border: 3px solid #ccc;
+  background-color: #f0f0f0;
+  top: 50px;
+  padding: 5px;
+}
+        
+      h3 {
+        text-align: left;
+      }
+      #orderTable {
+        position: relative;
+        top: 10px;
+        left: 0;
+        width: 100%;
+        page-break-inside: avoid;
+      }
+      #orderTable th:last-child,
+      #orderTable td:last-child {
+        display: none;
+      }
+
+        
+        .product-buttons-container,
+        .button-container,
+        #pfandModal {
+          display: none;
+        }
+      }
+         
+   
+   .overlay {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-color: rgba(0,0,0,0); /* transparentes Overlay */
+     z-index: 9998; /* Über dem restlichen Inhalt */
+   }
+
+      
+      .main-container {
+          display: flex;
+          height: calc(100vh - [Header-Höhe] - [Footer-Höhe]);
+          overflow: hidden;
+      }
+      
+.product-area, .order-area {
+  flex: 1 1 0%;
+  overflow-y: auto;
+ 
+  height: 100; /* Stellt sicher, dass beide die volle Höhe des Containers einnehmen */
+}
+
+.product-area {
+    height: auto; /* Passt die Höhe automatisch an den Inhalt an */
+    max-height: calc(100vh - [Header-Höhe] - [Footer-Höhe]); /* Dynamische Höhe */
+    
+    order: 2;
+}
+
+.order-area {
+    
+    max-height: 680px; /* Begrenze die Höhe */
+      overflow-y: auto; /* Aktiviert Scrollen bei Überlauf */
+  
+  order: 1;
+}
+      
+      
+      .sticky-header {
+        position: sticky;
+        top: 0; /* Fixiert die Überschrift am oberen Rand des Containers */
+        background-color: transparent; /* Kein weißer Hintergrund */
+        z-index: 10; /* Damit die Überschrift über dem scrollbaren Inhalt bleibt */
+        padding: 5; /* Entfernt zusätzliche Polsterung */
+        margin: 5 ; /* Entfernt zusätzlichen Abstand */
+      }
+
+
+    .product-area .tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product-area .tab-button {
+    flex: 1; /* Macht alle Tabs gleich groß */
+  padding: 10px 15px;
+  font-size: 14px
+  gap: 5px;
+  border: none;
+  border-radius: 5px;
+  background-color: #f1f1f1;
+  cursor: pointer;
+}
+
+.product-area .tab-button.active {
+  background-color: #ddd;
+}
+  
+  .tab-button[data-tab="getraenke"] {
+  background-color: #377EBF;
+  color: white;
+}
+
+.tab-button[data-tab="essen"] {
+  background-color: #E74C3C;
+  color: white;
+}
+
+    
+    .tab-button[data-tab="zusatz_do"] {
+  background-color: #3956a4fa;
+  color: white;
+}
+    .tab-button[data-tab="zusatz_fr"] {
+  background-color: #d1748d;
+  color: white;
+}
+        .tab-button[data-tab="zusatz_sa"] {
+  background-color: #747393;
+  color: white;
+}
+    .tab-button[data-tab="zusatz_so"] {
+  background-color: #de5151;
+  color: white;
+}
+    
+            
+    .order-area {
+order: 1;
+        flex: 1;
+        overflow-x: hidden;
+      overflow-y: auto;
+      padding: 0px;
+    }
+
+      
+      .order-area h3 {
+  font-size: 1.1rem; /* Passen Sie diesen Wert an, um die gewünschte Größe zu erhalten */
+}
+
+  .order-area table {
+      width: 100%;
+     
+  font-size: 0.8rem; /* Reduziert die Schriftgröße für die gesamte Tabelle */
+}
+
+.order-area th {
+  font-size: 0.8rem; /* Leicht größere Schrift für Überschriften */
+}
+
+.order-area td {
+  font-size: 0.8rem; /* Noch kleinere Schrift für Tabelleneinträge */
+}
+          
+  .payment-area {
+  background-color: #f0f0f0;
+  padding: 1px 10px;
+  position: fixed;
+  bottom: 35px; /* Erhöht die Position */
+  left: 0;
+  right: 0;
+  z-index: 5;
+}
+
+.payment-area h3 {
+  font-size: 16px; /* Kleinere Schriftgröße */
+  margin: 5px 0;
+}
+
+
+.header {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  padding: 5px 0;
+  background-color: #f0f0f0;
+}
+      
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #101A4B;
+  position: relative;
+  z-index: 2;
+}
+
+      .header img.logo {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 50px;
+  height: auto;
+  z-index: 1;
+}
+      
+    .header .untertitel {
+      font-size: 16px;
+      margin: 0 0 10px 0;
+    }
+    .header .info-text {
+      margin: 0;
+      font-weight: bold;
+      font-size: 16px;
+      border: 4px solid #ccc;
+      background-color: #f0f0f0;
+      padding: 10px;
+    }
+    h3 {
+      text-align: center;
+    }
+      
+      /* Entfernt die Pfeile für Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Entfernt die Pfeile für Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+      
+  .tabs {
+  display: flex;
+  border-bottom: 1px solid #ccc;
+        margin-bottom: 5px; /* Reduzieren Sie diesen Wert nach Bedarf */
+}
+}
+
+
+
+
+/* Standard-Stil für Tabs */
+.tab-button {
+background-color: #f1f1f1;
+  color: black;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+      .tab-button.active[data-tab="getraenke"],
+      .tab-button.active[data-tab="essen"],
+      .tab-button.active[data-tab="zusatz_do"],
+      .tab-button.active[data-tab="zusatz_fr"],
+      .tab-button.active[data-tab="zusatz_sa"],
+      .tab-button.active[data-tab="zusatz_so"] {
+        border-bottom: 10px solid #5A5A5A ; /* Einheitliche graue Farbe */
+      }
+
+    
+
+    .tab-content {
+      display: none;
+      padding: 20px;
+      overflow-y: auto;
+    }
+      
+      
+
+    /* Hochformat (Portrait) */
+    @media screen and (orientation: portrait) {
+      .tab-content {
+        max-height: 70vh; /* 80% der Höhe des Viewports */
+      }
+    }
+
+    /* Querformat (Landscape) */
+    @media screen and (orientation: landscape) {
+      .tab-content {
+        max-height: 70vh; /* 50% der Höhe des Viewports */
+      }
+    }
+
+      /* Aktiver Tab - Schriftfarbe schwarz */
+      .tab-button.active {
+        color: black; /* Setzt die Schriftfarbe auf Schwarz */
+        background-color: #fff; /* Optional: Hintergrundfarbe für den aktiven Tab */
+        border-bottom: 10px solid #00008B; /* Beispiel für eine untere Umrandung */
+      }
+
+    
+.product-buttons-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 5px;
+ 
+  padding: 5px;
+}
+
+.button-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+    
+      .category-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #101A4B;
+    }
+   .product-buttons-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 1px; /* Einheitlicher Abstand */
+  justify-content: center;
+}
+      
+      
+  .button-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 5px;
+}
+
+.product-button {
+  width: 70px;
+  height: 60px;
+  border-radius: 10px;
+  border: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.button-label {
+  margin-top: 5px;
+  font-size: 12px;
+  text-align: center;
+  color: black;
+  max-width: 100px;
+  word-wrap: break-word;
+}
+
+
+
+.getraenke-button {
+  background-color: #377EBF;
+}
+.essen-button {
+  background-color: #E74C3C;
+}
+    .zusatz_do-button {
+  background-color: #3956a4fa;
+}
+    .zusatz_fr-button {
+  background-color: #d1748d;
+}
+        .zusatz_sa-button {
+  background-color: #747393;
+}
+    .zusatz_so-button {
+  background-color: #de5151;
+}
+
+      
+   body:before {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, #d3d3d3, #a0a0a0);
+}
+ 
+      .product-button:hover {
+      transform: scale(1.05);
+    }
+    .product-button img {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 5px;
+    }
+    .product-button span {
+      font-size: 10px;
+      text-align: center;
+      word-wrap: break-word;
+      max-width: 100%;
+    }
+    .essen-button {
+      background-color: #E74C3C;
+      color: #FFFFFF;
+    }
+    .essen-button:hover {
+      background-color: #C1351D;
+    }
+    .getraenke-button {
+      background-color: #377EBF;
+      color: #FFFFFF;
+    }
+    .getraenke-button:hover {
+      background-color: #1F4D77;
+    }
+
+       .zusatz_do-button {
+      background-color: #3956a4fa;
+      color: #FFFFFF;
+    }
+    .zusatz_do-button:hover {
+      background-color: #273c72fa;
+    }
+
+        .zusatz_fr-button {
+      background-color: #d1748d;
+      color: #FFFFFF;
+    }
+    .zusatz_fr-button:hover {
+      background-color: #894e5e;
+    }
+         .zusatz_sa-button {
+      background-color: #747393;
+      color: #FFFFFF;
+    }
+    .zusatz_sa-button:hover {
+      background-color: #444356;
+    }
+
+        .zusatz_so-button {
+      background-color: #de5151;
+      color: #FFFFFF;
+    }
+    .zusatz_so-button:hover {
+      background-color: #923535;
+    }
+    
+
+
+    /* Fixiert die Tabellenüberschriften */
+    #orderTable thead tr {
+      position: sticky; /* Sticky-Verhalten */
+      top: 40px; /* Höhe der fixierten Überschrift berücksichtigen */
+      background-color: white; /* Hintergrundfarbe für bessere Sichtbarkeit */
+      z-index: 9; /* Unterhalb der Überschrift, aber über anderen Inhalten */
+    }
+
+    #orderTable th {
+      padding: 10px; /* Optional: Abstand innerhalb der Tabellenzellen */
+      text-align: center; /* Optional: Textausrichtung */
+    }
+
+    
+    #orderTable, #orderTable th, #orderTable td {
+      border: 1px solid #ccc;
+      border-collapse: collapse;
+      padding: 10px;
+      background-color: #f8f8f8;
+      box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+      
+    td:nth-child(3),
+    td:nth-child(4),
+    td:nth-child(5),
+    td:nth-child(6),
+    td:nth-child(7) {
+      text-align: right;
+      white-space: nowrap;
+    }
+   
+    .order-summary {
+      margin-top: 20px;
+      border-top: 2px solid #ccc;
+      padding-top: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+
+      
+      .button-container {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 16px;
+      }
+
+      #pfandReturnBtn {
+        margin-left: auto; /* Alles rechts davon wird an den rechten Rand geschoben */
+      }
+
+
+      
+
+#newCustomerBtn {
+  position: absolute;
+  left: 5; /* Setzt "Abbrechen" ganz links */
+}
+
+     
+      
+      
+#ordersViewBtn {
+  position: absolute;
+  background-color: #E74C3C;
+  color: white;
+  
+  left: 145px; /* Setzt "Meine Bestellungen" etwas rein */
+}
+
+.button-container button {
+  padding: 5px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #377EBF;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-container button:hover {
+  background-color: #1F4D77;
+}
+      
+      
+      #paymentBtn {
+  background-color: #E74C3C; /* Rot */
+  color: white; /* Weißer Text für besseren Kontrast */
+}
+
+#paymentBtn:hover {
+  background-color: #C1351D; /* Dunkleres Rot beim Hover */
+}
+           
+    .pfand-button {
+      background-color: #C0392B;
+      color: white;
+    }
+
+    .highlight-amount {
+      background-color: #FFCCCB;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+      border: 2px solid #FFB6C1; /* rosa Rahmen */
+    }
+
+      .highlight-amount2 {
+        background-color: white;
+        padding: 3px 6px;
+        border-radius: 4px;
+        font-weight: bold;
+        border: 2px solid #A7C7E7; /* Blauer Rahmen */
+        margin-right: 0px; /* Abstand nach rechts, Wert nach Bedarf anpassen */
+        margin-left: 0px; /* Abstand nach links, Wert nach Bedarf anpassen */
+      }
+      
+    .pfand-container {
+      display: flex;
+      gap: 1px;
+    }
+
+.pfand-items {
+  display: grid;
+  gap: 5px; /* Verringerter Abstand zwischen den Auswahlpunkten */
+}
+
+.pfand-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1px; /* Reduzierter Abstand zwischen den einzelnen Pfand-Items */
+  padding: 2px; /* Reduzierte Polsterung innerhalb der Pfand-Items */
+}
+    
+      
+    #pfandModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+      
+      
+
+
+ #pfandModalContent {
+  width: 420px;
+  max-width: 420px;
+  height: 540px;      /* Modal ist immer 540 hoch */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  background-color: #f8f8f8;
+  margin-left: 50vw; /* Modal rückt etwa auf halben Weg nach rechts */
+}
+
+.pfand-item {
+  margin-bottom: 5px;
+  padding: 5px;
+  background-color: #fff;
+  border-radius: 5px;
+}
+
+    .pfand-item label {
+      font-size: 1em;
+      margin: 5px 0;
+    }
+
+.quantity-input button {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}
+
+.quantity-input input {
+  width: 50px;
+  height: 40px;
+  font-size: 18px;
+  text-align: center;
+}
+
+   
+      .priceDisplay {
+          font-weight: bold;
+      }
+
+    #pfandModalContent button.action-btn {
+      padding: 2px 5px;
+      font-size: 1.1em;
+    }
+
+.quantity-input {
+  display: flex;
+  align-items: center;
+  gap: 3px; /* Verringert den Abstand zwischen den Buttons und dem Input-Feld */
+}
+    
+    .pfand-modal-close-button {
+      margin-left: auto;
+    }
+    
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+      
+    .quantity-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 1em;
+  padding: 0;
+}
+
+      /* Minus-Schaltfläche (rot) */
+        .quantity-btn.minus {
+          background-color: #E74C3C;
+          color: white; /* Weißer Text für besseren Kontrast */
+          border: none;
+          padding: 10px;
+          border-radius: 5px; /* Abgerundete Ecken */
+          cursor: pointer;
+        }
+
+        .quantity-btn.minus:hover {
+          background-color: #C1351D; /* Dunkleres Rot beim Hover */
+        }
+
+        /* Plus-Schaltfläche (blau) */
+        .quantity-btn.plus {
+          background-color: #377EBF;
+          color: white; /* Weißer Text für besseren Kontrast */
+          border: none;
+          padding: 10px;
+          border-radius: 5px; /* Abgerundete Ecken */
+          cursor: pointer;
+        }
+
+        .quantity-btn.plus:hover {
+          background-color: #1F4D77; /* Dunkleres Blau beim Hover */
+        }
+
+ 
+      
+      input[type="number"] {
+  width: 40px;
+  margin: 0 5px;
+}
+      
+      .ant-modal-body {
+  padding-top: 0px;
+  padding-bottom: 0px;
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.action-btn {
+  border: none;
+  padding: 8px 15px; /* Reduzierte Polsterung für kleinere Buttons */
+  font-size: 14px; /* Kleinere Schriftgröße */
+  border-radius: 4px; /* Leicht abgerundete Ecken */
+  cursor: pointer;
+  color: white; /* Weiße Schrift für besseren Kontrast */
+  transition: opacity 0.3s ease;
+}
+
+ .action-btn:hover {
+  opacity: 0.8; /* Leichter Hover-Effekt */
+}
+      
+      .calculate-btn {
+  background-color: #4CAF50; /* Grüner Hintergrund */
+}
+
+.close-btn {
+  background-color: #f44336; /* Roter Hintergrund */
+}
+    
+
+
+        
+    #pfandModalContent button.action-btn {
+      padding: 5px 10px;
+      font-size: 1.2em;
+      border-radius: 3px;
+      border: 5px;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #pfandModalContent button.action-btn:active {
+      transform: scale(0.95);
+    }
+      
+      /* handelt sich um die drei Zahlungsmöglichkeiten */
+      .payment-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      
+      .anwahl-label {
+        display: inline-block;
+        padding: 6px 16px;
+        margin: 4px 0;
+        border-radius: 6px;
+        background: #377EBF; /* Mein Blau */
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: background 0.2s, color 0.2s, border 0.2s;
+      }
+
+      .anwahl-label:hover {
+        background: #0056b3; /* Dunkleres Blau beim Hover */
+      }
+
+      .anwahl-label.active {
+        background: #E74C3C; /* mein Rot für aktiv */
+        border: 2px solid #003f7f; /* Noch dunklerer Rand */
+      }
+
+      input[type="text"] {
+        text-align: right; /* Rechtsbündig */
+        height: 36px; /* Höhe der Schaltflächen anpassen */
+        line-height: 36px; /* Vertikale Zentrierung */
+        margin-left: 8px;
+        margin-bottom: 8px;
+        width: 80px; /* Breite beibehalten */
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 0 8px;
+        font-size: 14px;
+      }
+
+    
+ h2 {
+  font-size: 1.2em; /* Kleinere Schriftgröße */
+  margin-top: 0.5em; /* Den Abstand nach oben verringern, falls gewünscht */
+}
+      
+      .payment-dialog {
+      position: fixed;
+          padding-top: 10px; /* Reduzieren Sie diesen Wert nach Bedarf */
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      z-index: 1000;
+      width: 420px;
+      margin-left: 25vw; /* rückt etwa auf halben Weg nach links */
+    }
+
+    .payment-header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .payment-display {
+      background-color: #f0f0f0;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      font-size: 1.2em;
+    }
+
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .numpad-btn {
+        width: 100px;
+        height: 50px;
+      padding: 0px;
+      font-size: 1.2em;
+      border: none;
+      background-color: #f0f0f0;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .numpad-btn:hover {
+      background-color: #e0e0e0;
+    }
+
+    .payment-controls {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .payment-controls button {
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .confirm-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .cancel-btn {
+      background-color: #f44336;
+      color: white;
+    }
+      
+      .gradient-text {
+            background: linear-gradient(to right, #377EBF, #E74C3C); /* Farbverlauf von Blau zu Rot */
+            -webkit-background-clip: text; /* Hintergrund auf den Text beschränken (Webkit-Browser) */
+            -webkit-text-fill-color: transparent; /* Text transparent machen, damit der Verlauf sichtbar wird */
+            font-size: 2em; /* Beispiel-Schriftgröße */
+            font-family: Arial, sans-serif; /* Schriftart */
+            text-align: center; /* Zentriert den Text */
+        }
+      
+      
+      
+  </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="gradient-text">45 Jahre Jugendblasorchester Kürnach</h1>
+       <img src="logo2.png" style="width:9%; height:auto; position:absolute; top:2px; left:120px;">
+          
+    </div>
+
+   
+
+ <div class="main-container">
+  <div class="product-area">
+    <div class="tabs">
+      <button class="tab-button" data-tab="getraenke">Getränke</button>
+      <button class="tab-button" data-tab="essen">Essen</button>
+       <button class="tab-button" data-tab="zusatz_do">Zusatz_DO</button>
+       <button class="tab-button" data-tab="zusatz_fr">Zusatz_FR</button>
+       <button class="tab-button" data-tab="zusatz_sa">Zusatz_SA</button>
+       <button class="tab-button" data-tab="zusatz_so">Zusatz_SO</button>
+    </div>
+    <div id="getraenke" class="tab-content">
+      <div class="product-buttons-container">
+        <!-- Getränke-Buttons hier einfügen -->
+      </div>
+    </div>
+    <div id="essen" class="tab-content">
+      <div class="product-buttons-container">
+        <!-- Essen-Buttons hier einfügen -->
+      </div>
+    </div>
+        <div id="zusatz_do" class="tab-content">
+      <div class="product-buttons-container">
+        <!-- Zusatz_Do-Buttons hier einfügen -->
+      </div>
+    </div>
+        <div id="zusatz_fr" class="tab-content">
+      <div class="product-buttons-container">
+        <!-- Zusatz_FR-Buttons hier einfügen -->
+      </div>
+    </div>
+            <div id="zusatz_sa" class="tab-content">
+      <div class="product-buttons-container">
+        <!-- Zusatz_SA-Buttons hier einfügen -->
+      </div>
+    </div>
+        <div id="zusatz_so" class="tab-content">
+      <div class="product-buttons-container">
+        <!-- Zusatz_SO-Buttons hier einfügen -->
+      </div>
+    </div>
+  </div>
+
+  <div class="order-area">
+      <h3 class="sticky-header" style="color: #E74C3C;">Bestellung</h3>
+    
+    <table id="orderTable">
+      <thead>
+        <tr>
+          <th>Produkt</th>
+          <th>Menge</th>
+          <th>E.-<br>Preis<br>(€)</th>
+          <th>E.-<br>Pfand<br>(€)</th>
+          <th>G.-<br>Preis<br>€)</th>
+          <th>G.-<br>Pfand<br>(€)</th>
+          <th>Gesamt<br>(€)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Hier werden die Bestellungen dynamisch eingefügt -->
+      </tbody>
+      <tfoot>
+        <tr id="summenzeile" style="background-color: pink;">
+          <td><span class="highlight-amount">Zusammen:</span></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td><span class="highlight-amount" id="summe-spalte5">0.00</span></td>
+          <td><span class="highlight-amount" id="summe-spalte6">0.00</span></td>
+          <td><span class="highlight-amount" id="summe-spalte7">0.00</span></td>
+        </tr>
+        
+        
+        
+        
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="payment-area">
+      <h3 style="text-align: left;">
+            <span class="highlight-amount2">Gesamtsumme: <span id="gesamtsumme">0.00</span>€</span>
+           <span class="highlight-amount2">Pfandrückgabe: <span id="pfandReturnAmount">0.00</span>€</span>
+           <span class="highlight-amount">Zu zahlender Betrag: <span id="amountToPay">0.00</span>€</span>
+           <span class="highlight-amount2">Zahlung: <span id="paymentAmount">0.00</span>€</span>
+           <span class="highlight-amount2">Rückgeld: <span id="changeAmount">0.00</span>€</span>
+    </h3>
+
+    <!-- Button-Bereich -->
+
+    <div class="button-container">
+      <button id="newCustomerBtn" onclick="startNewOrder()">Abbrechen</button>
+      <button id="ordersViewBtn" onclick="navigateToOrders()">Meine Bestellungen</button>
+      <button id="pfandReturnBtn" class="pfand-button" onclick="openPfandModal()" style="margin-left:auto;">Pfandrückgabe</button>
+      <button id="paymentBtn" onclick="handlePayment()">Bezahlen</button>
+      <button id="bestellungAbschliessenBtn" onclick="checkPaymentBeforeClosing()">Abschließen & Buchen</button>
+    </div>
+
+
+
+
+
+  <div id="pfandModal" class="modal">
+    <div id="pfandModalContent" class="modal-content">
+      <h2 class="modal-title" style="text-align: center;">Pfandrückgabe</h2>
+
+      <!-- Pfand-Rückgabe-Items -->
+      <div class="pfand-items">
+        <!-- Flasche -->
+        <div class="pfand-item">
+          <span class="item-label">🍾 Flasche (0.5€)</span>
+          <div class="quantity-input">
+            <button onclick="updatePfandQuantity('bottle', -1)" class="quantity-btn minus">-</button>
+            <input type="number" id="bottleQuantity" value="0" readonly />
+            <button onclick="updatePfandQuantity('bottle', 1)" class="quantity-btn plus">+</button>
+          </div>
+        </div>
+
+        <!-- Glas -->
+        <div class="pfand-item">
+          <span class="item-label">🍷 Glas (2€)</span>
+          <div class="quantity-input">
+            <button onclick="updatePfandQuantity('glass', -1)" class="quantity-btn minus">-</button>
+            <input type="number" id="glassQuantity" value="0" readonly />
+            <button onclick="updatePfandQuantity('glass', 1)" class="quantity-btn plus">+</button>
+          </div>
+        </div>
+
+        <!-- Krug -->
+        <div class="pfand-item">
+          <span class="item-label">🍺 Krug (2€)</span>
+          <div class="quantity-input">
+            <button onclick="updatePfandQuantity('jug', -1)" class="quantity-btn minus">-</button>
+            <input type="number" id="jugQuantity" value="0" readonly />
+            <button onclick="updatePfandQuantity('jug', 1)" class="quantity-btn plus">+</button>
+          </div>
+        </div>
+
+        <!-- Tasse -->
+        <div class="pfand-item">
+          <span class="item-label">☕️ Tasse (1€)</span>
+          <div class="quantity-input">
+            <button onclick="updatePfandQuantity('cup', -1)" class="quantity-btn minus">-</button>
+            <input type="number" id="cupQuantity" value="0" readonly />
+            <button onclick="updatePfandQuantity('cup', 1)" class="quantity-btn plus">+</button>
+          </div>
+        </div>
+        
+        <!-- Kuchenteller -->
+        <div class="pfand-item">
+          <span class="item-label">🍰 Kuchenteller (1€)</span>
+          <div class="quantity-input">
+            <button onclick="updatePfandQuantity('plate', -1)" class="quantity-btn minus">-</button>
+            <input type="number" id="plateQuantity" value="0" readonly />
+            <button onclick="updatePfandQuantity('plate', 1)" class="quantity-btn plus">+</button>
+          </div>
+        </div>
+
+        <!-- Geschirr -->
+        <div class="pfand-item">
+          <span class="item-label">🍽️ Geschirr (5€)</span>
+          <div class="quantity-input">
+            <button onclick="updatePfandQuantity('dish', -1)" class="quantity-btn minus">-</button>
+            <input type="number" id="dishQuantity" value="0" readonly />
+            <button onclick="updatePfandQuantity('dish', 1)" class="quantity-btn plus">+</button>
+          </div>
+      </div>
+    </div>
+
+      <div class="button-group" style="display: flex; justify-content: center; margin-top: 20px;">
+        <button
+          onclick="calculateAndClosePfandModal()"
+          style="
+            background-color: #4CAF50; /* Grün */
+            color: white; /* Weißer Text */
+            padding: 10px 20px; /* Polsterung für die Größe der Schaltfläche */
+            border-radius: 5px; /* Abgerundete Ecken */
+            font-size: 16px; /* Schriftgröße */
+            border: none; /* Kein Rand */
+            cursor: pointer; /* Zeigt eine Hand an, wenn die Maus darüber fährt */
+          "
+          onmouseover="this.style.backgroundColor='#45a049'"
+          onmouseout="this.style.backgroundColor='#4CAF50'">
+          Berechnen
+        </button>
+      </div>
+     </div>
+   </div>
+    </div>
+
+ <script>
+    const products = [
+                      
+                      
+      
+      { name: "1 Paar Weißwürste mit Brezel | 6€" , price: 6.0, category: "zusatz_do", deposit: 5.0, image: "weisswurst.png" },
+      { name: "Ochs vom Spieß mit Kloß und Blaukraut | 14.5€", price: 14.5, category: "zusatz_do", deposit: 5.0, image: "ochs_vom_spiess.png" },
+      { name: "Penne mit Linsenbolognese | 7€", price: 7, category: "zusatz_do", deposit: 5, image: "penne_mit_linsen.png" },
+      { name: "½ Hähnchen mit Brötchen | 8€", price: 8, category: "zusatz_do", deposit: 5, image: "haehnchen_broetchen.png" },
+      { name: "½ Hähnchen mit Pommes | 10€", price: 10, category: "zusatz_do", deposit: 5, image: "haehnchen_pommes.png" },
+      { name: "gebackene Camemberts mit Baguette und Salatbukett | 7€", price: 7, category: "zusatz_do", deposit: 5, image: "camembert.png" },
+                      { name: "Kloß mit Soß | 3€", price: 3, category: "zusatz_do", deposit: 5, image: "kloss.png" },
+                      
+                      
+      { name: "gegrillte Bachforelle mit Brötchen | 12€", price: 12, category: "zusatz_fr", deposit: 5, image: "forelle_broetchen.png" },
+      { name: "gegrillte Bachforelle mit Kartoffelsalat | 14€", price: 14, category: "zusatz_fr", deposit: 5, image: "forelle_kartoffel.png" },
+      { name: "Cheeseburger (110g) | 8€", price: 8, category: "zusatz_fr", deposit: 0, image: "hamburger.png" },
+      { name: "Cheeseburger (110g) und Pommes | 10€", price: 10, category: "zusatz_fr", deposit: 5, image: "veggie_pommes.png" },
+      { name: "VeggieBurger | 7€", price: 7, category: "zusatz_fr", deposit: 0, image: "veggieburger.png" },
+      { name: "VeggieBurger mit Pommes | 9€", price: 9, category: "zusatz_fr", deposit: 5, image: "veggie_pommes.png" },
+     
+      { name: "gegrillte Bachforelle mit Brötchen | 12€", price: 12, category: "zusatz_sa", deposit: 5, image: "forelle_broetchen.png" },
+      { name: "gegrillte Bachforelle mit Kartoffelsalat | 14€", price: 14, category: "zusatz_sa", deposit: 5, image: "forelle_kartoffel.png" },
+      { name: "Cheeseburger (110g) | 8€", price: 8, category: "zusatz_sa", deposit: 0, image: "hamburger.png" },
+      { name: "Cheeseburger (110g) und Pommes | 10€", price: 10, category: "zusatz_sa", deposit: 5, image: "veggie_pommes.png" },
+      { name: "VeggieBurger | 7€", price: 7, category: "zusatz_sa", deposit: 0, image: "veggieburger.png" },
+      { name: "VeggieBurger mit Pommes | 9€", price: 9, category: "zusatz_sa", deposit: 5, image: "veggie_pommes.png" },
+      { name: "Zweierlei Knödel (Semmel und Spinat) mit Champignonsoße | 6.5€", price: 6, category: "zusatz_sa", deposit: 5, image: "knoedel.png" },
+      
+      
+      { name: "Fränkisches Hochzeitsessen (Rindfleisch mit Nudeln und Meerrettichsoße) | 15€", price: 15, category: "zusatz_so", deposit: 5, image: "hochzeitsessen.png" },
+      { name: "Bandnudeln mit Tomaten-Gemüseragout garniert mit frischem Rucola und gehobeltem Parmesan | 11€", price: 11, category: "zusatz_so", deposit: 5, image: "gemuesenudeln.png" },
+      { name: "Kartoffelpuffer³ (süß) mit Apfelmus | 6€", price: 6, category: "zusatz_so", deposit: 5, image: "kartoffelpuffer.png" },
+      { name: "Kartoffelpuffer³ mit Kräuterdip | 6€", price: 6, category: "zusatz_so", deposit: 5, image: "kartoffelpuffer.png" },
+      { name: "Kartoffelpuffer³ mit Räucherlachs und Kräuterdip | 7€", price: 7, category: "zusatz_so", deposit: 5, image: "kartoffelpuffer.png" },
+      { name: "½ Hähnchen mit Brötchen | 8€", price: 8, category: "zusatz_so", deposit: 5, image: "haehnchen_broetchen.png" },
+      { name: "½ Hähnchen mit Pommes | 10€", price: 10, category: "zusatz_so", deposit: 5, image: "haehnchen_pommes.png" },
+      
+      
+      { name: "Gezwickte im Brötchen | 3.5€", price: 3.5, category: "essen", deposit: 0, image: "bratwurst.png" },
+      { name: "Bratwurst mit Pommes | 5.5€", price: 5.5, category: "essen", deposit: 5, image: "bratwurst_pommes.png" },
+      { name: "1 Paar Bratwürste mit Kartoffelsalat | 9€", price: 9, category: "essen", deposit: 5, image: "bratwurst_kartoffelsalat.png" },
+      { name: "Currywurst mit Brötchen | 5€", price: 5, category: "essen", deposit: 5, image: "curry_broetchen.png" },
+      { name: "Currywurst mit Pommes oder Kartoffelsalat | 7€", price: 7, category: "essen", deposit: 5, image: "curry_pommes.png" },
+      { name: "Steak im Brötchen | 5€", price: 5, category: "essen", deposit: 0, image: "steak_broetchen.png" },
+      { name: "Steak mit Brot | 4.5€", price: 4.5, category: "essen", deposit: 5.0, image: "steak_brot.png" },
+      { name: "Steak mit Pommes | 6.5€", price: 6.5, category: "essen", deposit: 5, image: "steak_pommes.png" },
+      { name: "Steak mit Kartoffelsalat | 7€", price: 7, category: "essen", deposit: 5, image: "steak_kartoffel.png" },
+      { name: "Tüte Pommes | 3€", price: 3, category: "essen", deposit: 0, image: "pommes.png" },
+      { name: "Fischbrötchen Bismarckhering | 3.5€", price: 3.5, category: "essen", deposit: 0, image: "fischbroetchen.png" },
+      { name: "Mettstange | 3€", price: 3, category: "essen", deposit: 0, image: "mettstange.png" },
+      { name: "Portion Obatzter mit Brot | 4€", price: 4, category: "essen", deposit: 5, image: "obatzter.png" },
+      { name: "Ciabatta Caprese mit Tomaten und Mozarella | 3.5€", price: 3.5, category: "essen", deposit: 0, image: "ciabatta_caprese.png" },
+      { name: "Portion Rettich mit Brot und Butter | 4€", price: 4, category: "essen", deposit: 5, image: "rettichbrot.png" },
+      { name: "Wrap mit Schinken und Käse und Tomaten | 3€", price: 3, category: "essen", deposit: 0, image: "wraps.png" },
+      { name: "Wrap mit Tomate und Parmesan und Rucola | 3€", price: 3, category: "essen", deposit: 0, image: "wraps.png" },
+      { name: "Bagel mit veganer Creme und Rucola | 3€", price: 3, category: "essen", deposit: 0, image: "bagel.png" },
+     
+      { name: "Geschirr-Leer-Bon 5€", price: 0.0, category: "essen", deposit: 5, image: "geschirr-bon.png" },
+
+     
+                      
+      { name: "1 Maß Bier | 9.5€ ", price: 9.5, category: "getraenke", deposit: 2, image: "bier.png" },
+      { name: "Bier | Radler | Alkoholfr.Bier | 0.5l | 5€", price: 5, category: "getraenke", deposit: 2, image: "bier.png" },
+      { name: "Weißbier | Ruß | Alkoholfr.Weißbier | 0.5l | 5.5€", price: 5.5, category: "getraenke", deposit: 2, image: "hefeglas.png" },
+      
+    
+                      { name: "Wasser (spritzig|medium|still) 0.5l | 3€", price: 3, category: "getraenke", deposit: 0.5, image: "wasserflasche.png" },
+                      { name: "Fanta | Cola 0.33l | 3.5€", price: 3.5, category: "getraenke", deposit: 0.5, image: "cola.png" },
+                      { name: "Spezi | Apfelsaftschorle  0.5l | 3.5€", price: 3.5, category: "getraenke", deposit: 0.5, image: "cola.png" },
+                      
+                      { name: "Gartenlimo (schw.Joh.beere | Zitrone 0.5l | 3.5€", price: 3.5, category: "getraenke", deposit: 0.5, image: "cola.png" },
+                      
+                      { name: "Aperol spritz 0.25l | 6€", price: 6, category: "getraenke", deposit: 2, image: "aperol.png" },
+                      
+                 
+                      { name: "Weißwein (Bacchus | Müller-Thurgau | Silvaner)  0.25l | 5€", price: 5, category: "getraenke", deposit: 2, image: "weinglas.png" },
+                     
+                      { name: "Rotling 0.25l | 5€", price: 5, category: "getraenke", deposit: 2, image: "weinglas.png" },
+                    
+                      { name: "Grauburgunder 0.25l | 5.5€", price: 5.5, category: "getraenke", deposit: 2, image: "weinglas.png" },
+                      { name: "Rotwein Cuvee 0.25l | 5.5€", price: 5.5, category: "getraenke", deposit: 2, image: "weinglas.png" },
+                      
+                      { name: "Flasche Weißwein (Bacchus | Müller-Thurgau | Silvaner) 1l | 16€", price: 16, category: "getraenke", deposit: 0.5, image: "weinflasche.png" },
+                     
+                      { name: "Flasche Rotling 1l | 16€", price: 16, category: "getraenke", deposit: 0.5, image: "weinflasche.png" },
+                      
+                      { name: "Flasche Grauburgunder 0.75l | 14€", price: 14, category: "getraenke", deposit: 0.5, image: "weinflasche.png" },
+                      { name: "Flasche Rotwein Cuvee 1l | 18€", price: 18, category: "getraenke", deposit: 0.5, image: "weinflasche.png" },
+                      
+                      { name: "Weinschorle 0.25l | 3€", price: 3, category: "getraenke", deposit: 2, image: "weinglas.png" },
+                      { name: "Weinschorle 0.5l | 6€", price: 6, category: "getraenke", deposit: 2, image: "weinflasche.png" },
+    
+      { name: "Glas-Leer-Bon 2€", price: 0.0, category: "getraenke", deposit: 2, image: "glas-bon.png" },
+    ];
+
+    let order = [];
+    let paymentButtonClicked = false;
+     
+     
+     function initTabs() {
+  const tabs = document.querySelectorAll('.tab-button');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const tabId = tab.getAttribute('data-tab');
+      activateTab(tabId);
+    });
+  });
+}
+
+function activateTab(tabId) {
+  const tabs = document.querySelectorAll('.tab-button');
+  const tabContents = document.querySelectorAll('.tab-content');
+  
+  tabs.forEach(tab => tab.classList.remove('active'));
+  tabContents.forEach(content => content.classList.remove('active'));
+  
+  document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+ function openTab(evt, tabName) {
+  var i, tabcontent, tablinks;
+  
+  tabcontent = document.getElementsByClassName("tab-content");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+  }
+  
+  tablinks = document.getElementsByClassName("tab-button");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].className = tablinks[i].className.replace(" active", "");
+  }
+  
+  document.getElementById(tabName).style.display = "block";
+  evt.currentTarget.className += " active";
+}
+     
+     
+    function createButton(product, container) {
+      const buttonWrapper = document.createElement("div");
+      buttonWrapper.className = "button-wrapper";
+
+      const button = document.createElement("div");
+      button.className = `product-button ${product.category}-button`;
+      
+      if (product.image) {
+        const img = document.createElement("img");
+        img.src = product.image;
+        img.alt = product.name;
+        img.style.width = "50px";
+        img.style.height = "50px";
+        button.appendChild(img);
+      }
+      
+      const label = document.createElement("div");
+      label.className = "button-label";
+      label.textContent = product.name;
+      
+      button.addEventListener('click', () => addProductToOrder(product.name));
+
+      buttonWrapper.appendChild(button);
+      buttonWrapper.appendChild(label);
+      container.appendChild(buttonWrapper);
+    }
+     
+     
+     function checkPaymentBeforeClosing() {
+         let amountPaid = parseFloat(document.getElementById('paymentAmount').textContent) || 0;
+         let amountToPay = parseFloat(document.getElementById('amountToPay').textContent) || 0;
+
+         if (amountToPay <= 0 && amountPaid === 0) {
+             alert("Pfandrückgabe erkannt: Keine Zahlung erforderlich.");
+             abschliessen(); // Bestellung direkt abschließen
+             return;
+         }
+
+         if (amountPaid <= 0) {
+             alert("Hi, wurde denn schon gezahlt, da Du die Bestellung abschließen willst?");
+             return;
+         }
+
+         abschliessen();
+     }
+
+
+
+
+
+     function abschliessen() {
+         const table = document.getElementById("orderTable");
+         const rows = table.querySelectorAll("tbody tr");
+         const orders = [];
+         
+         
+
+         // Sammle die Bestellungen aus der Tabelle
+         rows.forEach((row) => {
+             const cells = row.querySelectorAll("td");
+             if (cells.length > 0) {
+                 // Hole die Menge aus Spalte 2 (bereinigt, nur numerischer Wert)
+                 const quantityCell = cells[1];
+                 const rawText = quantityCell?.innerText.trim();
+                 const quantity = rawText ? parseInt(rawText.replace(/[^0-9]/g, ""), 10) : 0;
+
+                 // Erstelle die Bestellung
+                 const order = {
+                     product: cells[0]?.innerText.trim() || "",
+                     quantity: quantity,
+                     unitPrice: parseFloat(cells[2]?.innerText.trim()) || 0.0,
+                     unitDeposit: parseFloat(cells[3]?.innerText.trim()) || 0.0,
+                     totalPrice: parseFloat(cells[4]?.innerText.trim()) || 0.0,
+                     totalDeposit: parseFloat(cells[5]?.innerText.trim()) || 0.0,
+                     totalAmount: parseFloat(cells[6]?.innerText.trim()) || 0.0,
+                 };
+                 orders.push(order);
+             }
+         });
+
+         // Sammle die Zahlungsinformationen
+         const paymentInfo = {
+             amountDue: parseFloat(document.getElementById("amountToPay")?.textContent) || 0.0,
+             payment: parseFloat(document.getElementById("paymentAmount")?.textContent) || 0.0,
+             depositReturn: parseFloat(document.getElementById("pfandReturnAmount")?.textContent) || 0.0,
+             changeAmount: parseFloat(document.getElementById("changeAmount")?.textContent) || 0.0,
+             paymentBon: window.lastPayment?.bon || 0.0,
+             paymentCash: window.lastPayment?.cash || 0.0,
+             paymentCard: window.lastPayment?.card || 0.0,
+             
+         };
+
+
+
+         // Sonderfall: Keine Produkte und Pfandrückgabe vorhanden
+         if (orders.length === 0 && paymentInfo.depositReturn > 0) {
+             console.log("Pfandrückgabe erkannt: Leere Bestellung wird übermittelt.");
+             
+             orders.push({
+                 product: "Pfandrückgabe",
+                 quantity: 1, // Anzahl der zurückgegebenen Pfandartikel
+                 unitPrice: 0.0, // Kein Preis für die Rückgabe
+                 unitDeposit: paymentInfo.depositReturn, // Rückgabewert des Pfands
+                 totalPrice: 0.0, // Kein Produktpreis
+                 totalDeposit: paymentInfo.depositReturn, // Gesamter Rückgabewert des Pfands
+                 totalAmount: -paymentInfo.depositReturn, // Negativer Betrag für die Rückerstattung
+             });
+         }
+
+         // Überprüfen, ob die Zahlung ausreichend ist
+         if (paymentInfo.amountDue > 0 && paymentInfo.payment < paymentInfo.amountDue) {
+             alert(`Die Zahlung ist unzureichend. Offener Betrag: ${(paymentInfo.amountDue - paymentInfo.payment).toFixed(2)} €`);
+             return;
+         }
+
+         // Sonderfall: Negative Beträge (z. B. reine Pfandrückgabe)
+         if (paymentInfo.amountDue <= 0 && paymentInfo.payment === 0) {
+             console.log("Reine Pfandrückgabe erkannt. Keine zusätzliche Zahlung erforderlich.");
+         }
+
+         // Automatische Behandlung von Null-Beträgen bei reiner Pfandrückgabe
+         if (paymentInfo.amountDue <= 0 && paymentInfo.payment === 0) {
+             paymentInfo.payment = Math.abs(paymentInfo.amountDue); // Setzt die "Zahlung" auf den Rückgabewert
+             paymentInfo.changeAmount = 0; // Kein Rückgeld erforderlich
+             console.log("Automatische Verarbeitung: Betrag durch Pfandrückgabe gedeckt.");
+         }
+
+         
+         
+         // Bestellung abschließen
+         console.log("Bestellung kann abgeschlossen werden.");
+
+         const data = { orders, paymentInfo };
+
+         console.log("Daten an Swift gesendet:", data);
+
+         if (window.webkit && window.webkit.messageHandlers.onSaveOrder) {
+             window.webkit.messageHandlers.onSaveOrder.postMessage(data);
+         } else {
+             console.error("MessageHandler 'onSaveOrder' nicht verfügbar");
+         }
+
+         // Nach Abschluss der Bestellung alles zurücksetzen
+         startNewOrder();
+     }
+
+
+     
+     
+     // Funktion zum Zurücksetzen für einen neuen Kunden
+     function startNewOrder() {
+       const form = document.querySelector("#myForm");
+       
+       if (form) form.reset();
+
+       resetOrder();
+       
+       resetPfandModal();
+
+       console.log("Alle Werte wurden erfolgreich zurückgesetzt.");
+     }
+
+     // Hilfsfunktion zum Zurücksetzen der Bestellungstabelle und Summenfelder
+     function resetOrder() {
+       const tableBody = document.querySelector("#orderTable tbody");
+
+       while (tableBody.firstChild) {
+         tableBody.removeChild(tableBody.firstChild);
+       }
+
+       document.getElementById("amountToPay").textContent = "0.00";
+       document.getElementById("paymentAmount").textContent = "0.00";
+       document.getElementById("pfandReturnAmount").textContent = "0.00";
+       document.getElementById("changeAmount").textContent = "0.00";
+
+       console.log("Bestellungstabelle und Summenfelder wurden zurückgesetzt.");
+     }
+
+      // Hilfsfunktion zum Zurücksetzen des Pfandmodals
+      function resetPfandModal() {
+        // Beispiel: Falls es ein Modal gibt, das zurückgesetzt werden muss
+        const pfandModal = document.querySelector("#pfandModal");
+        
+        if (pfandModal) {
+          pfandModal.style.display = "none"; // Modal schließen
+          console.log("Pfandmodal wurde zurückgesetzt.");
+        }
+      }
+   
+   function addOrderRow(cash, card, bon) {
+        const table = document.getElementById("ordersTable").getElementsByTagName('tbody')[0];
+        const row = table.insertRow();
+        row.insertCell().textContent = bon.toFixed(2);
+        row.insertCell().textContent = cash.toFixed(2);
+        row.insertCell().textContent = card.toFixed(2);
+     
+        // ... weitere Zellen für andere Werte
+      }
+
+
+     function navigateToOrders() {
+       if (window.webkit && window.webkit.messageHandlers.navigateToOrders) {
+         window.webkit.messageHandlers.navigateToOrders.postMessage({});
+       } else {
+         console.error("MessageHandler 'navigateToOrders' nicht verfügbar");
+       }
+     }
+
+     
+     
+     
+     document.getElementById("newCustomerBtn").addEventListener("click", resetOrder);
+
+     
+     function resetOrder() {
+       // Tabelle leeren
+       const orderTableBody = document.querySelector("#orderTable tbody");
+       orderTableBody.innerHTML = "";
+
+       // Summenfelder zurücksetzen
+       document.getElementById("summe-spalte5").textContent = "0.00";
+       document.getElementById("summe-spalte6").textContent = "0.00";
+       document.getElementById("summe-spalte7").textContent = "0.00";
+
+       // Zahlungsinformationen zurücksetzen
+       document.getElementById("gesamtsumme").textContent = "0.00";
+       document.getElementById("pfandReturnAmount").textContent = "0.00";
+       document.getElementById("amountToPay").textContent = "0.00";
+       document.getElementById("paymentAmount").textContent = "0.00";
+       document.getElementById("changeAmount").textContent = "0.00";
+
+       // Bestellungsliste leeren
+       order = [];
+     }
+     
+     
+     function resetPfandModal() {
+       document.getElementById("bottleQuantity").value = 0;
+       document.getElementById("glassQuantity").value = 0;
+       document.getElementById("jugQuantity").value = 0;
+       document.getElementById("cupQuantity").value = 0;
+       document.getElementById("plateQuantity").value = 0;
+       document.getElementById("dishQuantity").value = 0;
+     }
+
+  
+     
+
+     function startNewOrder() {
+       // Formularfelder zurücksetzen (falls vorhanden)
+       const form = document.querySelector("#myForm");
+       if (form) form.reset();
+
+       // Bestellungstabelle und Summenfelder leeren
+       resetOrder();
+
+       // Pfandmodal zurücksetzen
+       resetPfandModal();
+
+       console.log("Alle Werte wurden erfolgreich zurückgesetzt.");
+     }
+
+     document.getElementById("newCustomerBtn").addEventListener("click", startNewOrder);
+
+
+
+     // Funktion zur Aktualisierung der Zahlungsübersicht
+     function updatePaymentSummary() {
+       // Gesamtsumme und Pfandrückgabe abrufen
+       const totalSum = parseFloat(document.getElementById('totalSum').textContent) || 0;
+       const pfandReturnAmount = parseFloat(document.getElementById('pfandReturnAmount').textContent) || 0;
+
+       // Berechne den zu zahlenden Betrag (Gesamtsumme - Pfandrückgabe)
+       const amountToPay = totalSum - pfandReturnAmount;
+       document.getElementById('amountToPay').textContent = amountToPay.toFixed(2);
+
+       // Gezahlter Betrag abrufen
+       const paymentAmount = parseFloat(document.getElementById('paymentAmount').textContent) || 0;
+
+       // Berechne das Rückgeld (Zahlung - zu zahlender Betrag)
+       const changeAmount = paymentAmount - amountToPay;
+       
+       // Setze das Rückgeld (falls negativ, bleibt es bei "0.00")
+       document.getElementById('changeAmount').textContent = changeAmount > 0 ? changeAmount.toFixed(2) : '0.00';
+     }
+
+
+
+
+    function addProductToOrder(name) {
+      const product = products.find(p => p.name === name);
+      if (product) {
+        const existingProduct = order.find(p => p.name === name);
+        if (existingProduct) {
+          existingProduct.quantity += 1;
+        } else {
+          order.push({ ...product, quantity: 1 });
+        }
+        renderOrder();
+      }
+    }
+
+    const table = document.getElementById('orderTable');
+
+    function berechneSummen() {
+      const zeilen = document.querySelector("#orderTable tbody").getElementsByTagName("tr");
+
+      let summeSpalte5 = 0; // Summe für G.-preis (Spalte 5)
+      let summeSpalte6 = 0; // Summe für G.-pfand (Spalte 6)
+      let summeSpalte7 = 0; // Summe für Gesamtbetrag (Spalte 7)
+
+      // Iteriere durch alle Zeilen im Tabellenkörper
+      for (let i = 0; i < zeilen.length; i++) {
+        const zellen = zeilen[i].getElementsByTagName("td");
+        
+        if (zellen.length >= 7) {
+          // Hole die Menge aus Spalte 2
+          const rawText = zellen[1]?.innerText.trim();
+          const menge = rawText ? parseInt(rawText.replace(/[^0-9]/g, ""), 10) : 0;
+
+
+          // Berechne den Gesamtpreis (Einzelpreis * Menge)
+          const einzelPreis = parseFloat(zellen[2]?.textContent.replace(",", ".") || "0");
+          const gesamtPreis = einzelPreis * menge;
+
+          // Berechne den Gesamtpfand (Einzelpfand * Menge)
+          const einzelPfand = parseFloat(zellen[3]?.textContent.replace(",", ".") || "0");
+          const gesamtPfand = einzelPfand * menge;
+
+          // Berechne den Gesamtbetrag (Gesamtpreis + Gesamtpfand)
+          const gesamtBetrag = gesamtPreis + gesamtPfand;
+
+          // Addiere zu den Summen
+          summeSpalte5 += gesamtPreis;
+          summeSpalte6 += gesamtPfand;
+          summeSpalte7 += gesamtBetrag;
+
+          // Aktualisiere die Zellen in der Tabelle
+          zellen[4].textContent = gesamtPreis.toFixed(2); // G.-preis
+          zellen[5].textContent = gesamtPfand.toFixed(2); // G.-pfand
+          zellen[6].textContent = gesamtBetrag.toFixed(2); // Gesamtbetrag
+        }
+      }
+
+      // Aktualisiere die Fußzeile der Tabelle
+      document.getElementById("summe-spalte5").textContent = summeSpalte5.toFixed(2);
+      document.getElementById("summe-spalte6").textContent = summeSpalte6.toFixed(2);
+      document.getElementById("summe-spalte7").textContent = summeSpalte7.toFixed(2);
+
+      // Aktualisiere die Zahlungsübersicht
+      document.getElementById("gesamtsumme").textContent = summeSpalte7.toFixed(2);
+
+      // Berechne den zu zahlenden Betrag (Gesamtsumme - Pfandrückgabe)
+      const pfandRueckgabe = parseFloat(document.getElementById("pfandReturnAmount").textContent.replace(",", ".") || "0");
+      const zuZahlenderBetrag = summeSpalte7 - pfandRueckgabe;
+
+      document.getElementById("amountToPay").textContent = zuZahlenderBetrag.toFixed(2);
+    }
+
+
+
+   
+     
+    function addDecimal(a, b) {
+      return Math.round((a + b) * 100) / 100;
+    }
+
+     function renderOrder() {
+       const orderTableBody = document.querySelector("#orderTable tbody");
+       orderTableBody.innerHTML = ""; // Tabelle leeren
+
+       order.forEach(item => {
+         const totalProductPrice = item.price * item.quantity;
+         const totalProductDeposit = item.deposit * item.quantity;
+         const totalItemPrice = totalProductPrice + totalProductDeposit;
+
+         const row = document.createElement("tr");
+         row.innerHTML = `
+           <td>${item.name}</td>
+           <td>
+             <button onclick="updateQuantity('${item.name}', -1)">-</button>
+             <span class="quantity-value" id="quantity_${item.name}">${item.quantity}</span>
+             <button onclick="updateQuantity('${item.name}', 1)">+</button>
+           </td>
+           <td>${item.price.toFixed(2)}</td>
+           <td>${item.deposit.toFixed(2)}</td>
+           <td>${totalProductPrice.toFixed(2)}</td>
+           <td>${totalProductDeposit.toFixed(2)}</td>
+           <td>${totalItemPrice.toFixed(2)}</td>
+           <td><button onclick="removeProduct('${item.name}')">X</button></td>
+         `;
+         orderTableBody.appendChild(row);
+       });
+
+       berechneSummen(); // Summen neu berechnen
+     }
+
+
+     function updateQuantity(name, change) {
+       const product = order.find(p => p.name === name);
+       
+       if (product) {
+         product.quantity += change;
+         if (product.quantity <= 0) {
+           removeProduct(name); // Entferne das Produkt, wenn die Menge <= 0 ist
+         } else {
+           const quantitySpan = document.getElementById(`quantity_${name}`);
+           if (quantitySpan) {
+             quantitySpan.innerText = product.quantity;
+           }
+         }
+         berechneSummen(); // Aktualisiere Summen
+       }
+     }
+
+
+    function removeProduct(name) {
+      order = order.filter(p => p.name !== name);
+      renderOrder();
+    }
+
+     function openPfandModal() {
+       const modal = document.getElementById("pfandModal");
+       if (modal) {
+         modal.style.display = "flex";
+       }
+     }
+
+
+
+
+    function updatePfandQuantity(type, change) {
+      let quantityInput = document.getElementById(`${type}Quantity`);
+      let newQuantity = parseInt(quantityInput.value) + change;
+      if (newQuantity >= 0) {
+        quantityInput.value = newQuantity;
+      }
+    }
+
+     function calculateAndClosePfandModal() {
+       // Berechnung der Pfandrückgabe
+       let bottleQuantity = parseInt(document.getElementById('bottleQuantity').value) || 0;
+       let glassQuantity = parseInt(document.getElementById('glassQuantity').value) || 0;
+       let jugQuantity = parseInt(document.getElementById('jugQuantity').value) || 0;
+       let cupQuantity = parseInt(document.getElementById('cupQuantity').value) || 0;
+       let plateQuantity = parseInt(document.getElementById('plateQuantity').value) || 0;
+       let dishQuantity = parseInt(document.getElementById('dishQuantity').value) || 0;
+
+       // Pfandwerte (Beispielwerte)
+       const bottleValue = 0.5;
+       const glassValue = 2;
+       const jugValue = 2;
+       const cupValue = 1;
+       const plateValue = 1;
+       const dishValue = 5;
+
+       // Gesamtbetrag der Pfandrückgabe berechnen
+       let totalPfandReturn =
+         bottleQuantity * bottleValue +
+         glassQuantity * glassValue +
+         jugQuantity * jugValue +
+         cupQuantity * cupValue +
+         plateQuantity * plateValue +
+         dishQuantity * dishValue;
+
+       // Betrag in die "Pfandrückgabe"-Zeile eintragen
+       document.getElementById('pfandReturnAmount').textContent = totalPfandReturn.toFixed(2);
+
+       // Gesamtsumme abrufen
+       let totalSum = parseFloat(document.getElementById('gesamtsumme').textContent) || 0;
+
+       // Zu zahlenden Betrag berechnen (Gesamtsumme - Pfandrückgabe)
+       let amountToPay = totalSum - totalPfandReturn;
+
+       // Zu zahlenden Betrag in die Zeile eintragen
+       document.getElementById('amountToPay').textContent = amountToPay.toFixed(2);
+
+       // Modal schließen
+       closePfandModal();
+     }
+
+     function closePfandModal() {
+       document.getElementById('pfandModal').style.display = 'none';
+     }
+
+     function handlePayment() {
+       const amountToPay = parseFloat(document.getElementById("amountToPay").textContent);
+
+       // Overlay
+       const overlay = document.createElement("div");
+       overlay.className = "overlay";
+
+       // Payment Dialog
+       const paymentDialog = document.createElement("div");
+       paymentDialog.className = "payment-dialog";
+       paymentDialog.innerHTML = `
+         <div class="payment-header">
+           <h2>Zahlungseingabe</h2>
+           <div class="payment-display">
+             <div>Zu zahlen: <strong>${amountToPay.toFixed(2)} €</strong></div>
+           </div>
+         </div>
+       <form id="paymentForm" autocomplete="off">
+       
+                <div class="payment-row">
+                  <label for="bonInput" class="anwahl-label" id="bonLabel">Bonzahlung (€):</label>
+                  <input type="text" id="bonInput" value="0" readonly>
+                </div>
+
+       
+         <div class="payment-row">
+           <label for="cashInput" class="anwahl-label" id="barLabel">Barzahlung (€):</label>
+           <input type="text" id="cashInput" value="0" readonly>
+         </div>
+         <div class="payment-row">
+           <label for="cardInput" class="anwahl-label" id="karteLabel">Kartenzahlung (€):</label>
+           <input type="text" id="cardInput" value="0" readonly>
+         </div>
+        
+
+         
+       <div style="text-align: center;">
+         <div>Summe Zahlungen: <span id="sumPayments">0.00</span> €</div>
+         <div><b>Noch offen: <span id="remainingAmount" style="color: red;">0.00</span> €</b></div>
+         <div>Rückgeld: <span id="changeAmount">0.00</span> €</div>
+       </div>
+
+         <div id="errorMsg" style="color:red;margin-top:8px;"></div>
+         <div class="numpad-grid" style="margin-top:10px;">
+           <button type="button" class="numpad-btn" data-value="7">7</button>
+           <button type="button" class="numpad-btn" data-value="8">8</button>
+           <button type="button" class="numpad-btn" data-value="9">9</button>
+           <button type="button" class="numpad-btn" data-value="4">4</button>
+           <button type="button" class="numpad-btn" data-value="5">5</button>
+           <button type="button" class="numpad-btn" data-value="6">6</button>
+           <button type="button" class="numpad-btn" data-value="1">1</button>
+           <button type="button" class="numpad-btn" data-value="2">2</button>
+           <button type="button" class="numpad-btn" data-value="3">3</button>
+           <button type="button" class="numpad-btn" data-value="0">0</button>
+           <button type="button" class="numpad-btn" data-value=".">.</button>
+           <button type="button" class="numpad-btn" data-value="C">C</button>
+         </div>
+         <div class="payment-controls" style="margin-top:10px;">
+           <button type="button" class="cancel-btn">Abbrechen</button>
+           <button type="submit" class="confirm-btn">OK</button>
+         </div>
+       </form>
+
+
+       `;
+
+ 
+       // Aktives Feld (Standard: Bar)
+       let activeField = "cashInput";
+       paymentDialog.querySelector('#barLabel').classList.add('active');
+
+       // Klick-Events für die Labels
+       paymentDialog.querySelector('#barLabel').onclick = function() {
+         setActiveField('cashInput', 'barLabel');
+       };
+       paymentDialog.querySelector('#karteLabel').onclick = function() {
+         setActiveField('cardInput', 'karteLabel');
+       };
+       paymentDialog.querySelector('#bonLabel').onclick = function() {
+         setActiveField('bonInput', 'bonLabel');
+       };
+
+       function setActiveField(fieldId, labelId) {
+         activeField = fieldId;
+         paymentDialog.querySelectorAll('.anwahl-label').forEach(label => label.classList.remove('active'));
+         paymentDialog.querySelector('#' + labelId).classList.add('active');
+       }
+
+
+       function highlightActive() {
+         ["bonBtn","barBtn","karteBtn"].forEach(id=>{
+           paymentDialog.querySelector("#"+id).style.background = "";
+           paymentDialog.querySelector("#"+id).style.color = "";
+         });
+         if(activeField==="bonInput") {
+           paymentDialog.querySelector("#bonBtn").style.background = "#4CAF50";
+           paymentDialog.querySelector("#bonBtn").style.color = "white";
+         }
+         if(activeField==="cashInput") {
+           paymentDialog.querySelector("#barBtn").style.background = "#4CAF50";
+           paymentDialog.querySelector("#barBtn").style.color = "white";
+         }
+         if(activeField==="cardInput") {
+           paymentDialog.querySelector("#karteBtn").style.background = "#4CAF50";
+           paymentDialog.querySelector("#karteBtn").style.color = "white";
+         }
+        
+       }
+
+       // Numpad-Logik
+       paymentDialog.querySelectorAll('.numpad-btn').forEach(btn => {
+         btn.addEventListener('click', () => {
+           const value = btn.dataset.value;
+           const input = paymentDialog.querySelector("#"+activeField);
+           let current = input.value;
+
+           if (value === 'C') {
+             input.value = "0";
+           } else if (value === '.') {
+             if (!current.includes('.')) input.value += '.';
+           } else {
+             if (current === "0") current = "";
+             input.value = current + value;
+           }
+           
+           updatePaymentSummary();
+         });
+       });
+
+       // Zusammenfassung aktualisieren
+       function updatePaymentSummary() {
+           
+           const bon = parseFloat(paymentDialog.querySelector("#bonInput").value.replace(",", ".").replace("€", "")) || 0;
+           
+           const cash = parseFloat(paymentDialog.querySelector("#cashInput").value.replace(",", ".").replace("€", "")) || 0;
+           const card = parseFloat(paymentDialog.querySelector("#cardInput").value.replace(",", ".").replace("€", "")) || 0;
+          
+
+         const sum = cash + card + bon;
+         const change = sum - amountToPay;
+         const remaining = amountToPay - sum > 0 ? amountToPay - sum : 0;
+
+        
+         paymentDialog.querySelector("#sumPayments").textContent = sum.toFixed(2);
+         paymentDialog.querySelector("#remainingAmount").textContent = remaining.toFixed(2);
+         paymentDialog.querySelector("#changeAmount").textContent = (change > 0 ? change.toFixed(2) : "0.00");
+
+         // Button aktivieren/deaktivieren
+         const confirmBtn = paymentDialog.querySelector('.confirm-btn[type="submit"]');
+         confirmBtn.disabled = (sum < amountToPay);
+         confirmBtn.style.opacity = confirmBtn.disabled ? '0.5' : '1';
+         paymentDialog.querySelector("#errorMsg").textContent = "";
+       }
+
+       // Initial anzeigen
+       updatePaymentSummary();
+       
+       
+       // Definiere globale Variable
+       window.lastPayment = { bon: 0, cash: 0, card: 0  };
+
+       // Formular-Submit
+       paymentDialog.querySelector("#paymentForm").addEventListener('submit', function(e) {
+           e.preventDefault();
+           const bon = parseFloat(paymentDialog.querySelector("#bonInput").value.replace(",", ".").replace("€", "")) || 0;
+           const cash = parseFloat(paymentDialog.querySelector("#cashInput").value.replace(",", ".").replace("€", "")) || 0;
+           const card = parseFloat(paymentDialog.querySelector("#cardInput").value.replace(",", ".").replace("€", "")) || 0;
+           
+         const sum = cash + card + bon;
+         const change = sum - amountToPay;
+         
+         // Speichere die Werte global
+         window.lastPayment = {
+           cash: cash,
+           card: card,
+           bon: bon
+         };
+
+         
+         
+
+         if (sum < amountToPay) {
+           paymentDialog.querySelector("#errorMsg").textContent = "Die Summe der Zahlungen ist zu gering.";
+           return;
+         }
+
+         // HIER: Werte ins Hauptformular übernehmen!
+         document.getElementById("bonInput").value = bon;
+         document.getElementById("cashInput").value = cash;
+         document.getElementById("cardInput").value = card;
+        
+
+         document.getElementById("paymentAmount").textContent = sum.toFixed(2);
+         document.getElementById("changeAmount").textContent = (change > 0 ? change.toFixed(2) : "0.00");
+         document.body.removeChild(paymentDialog);
+         document.body.removeChild(overlay);
+         window.paymentButtonClicked = true;
+     });
+
+       // Abbrechen
+       paymentDialog.querySelector('.cancel-btn').addEventListener('click', () => {
+         document.body.removeChild(paymentDialog);
+         document.body.removeChild(overlay);
+         window.paymentButtonClicked = false;
+       });
+
+       // Dialog anzeigen
+      
+       document.body.appendChild(paymentDialog);
+    
+
+     }
+
+
+     
+     function completeOrder() {
+       const amountToPay = parseFloat(document.getElementById("amountToPay").textContent);
+       const paymentAmount = parseFloat(document.getElementById("paymentAmount").textContent) || 0;
+
+       // Sonderfall: Wenn keine Zahlung erforderlich ist (reine Pfandrückgabe)
+       if (amountToPay <= 0) {
+         paymentButtonClicked = true; // Automatisch als bezahlt markieren
+       }
+
+       // Überprüfung, ob die Zahlung erfolgt ist
+       if (!paymentButtonClicked) {
+         alert("Hi, wurde denn schon gezahlt,\nda Du die Bestellung abschließen willst?");
+         return;
+       }
+
+       const totalSum = parseFloat(document.getElementById("totalSum").textContent) || 0;
+       const pfandReturnAmount = parseFloat(document.getElementById("pfandReturnAmount").textContent) || 0;
+       const changeAmount = parseFloat(document.getElementById("changeAmount").textContent) || 0;
+
+       // Bestellungsdaten zusammenstellen
+       const orderData = {
+         date: new Date().toISOString(),
+         order: order,
+         totalSum: totalSum,
+         pfandReturnAmount: pfandReturnAmount,
+         amountToPay: amountToPay,
+         paymentAmount: paymentAmount,
+         changeAmount: changeAmount,
+         // HIER die neuen Felder ergänzen:
+         paymentBon: paymentInfo.paymentBon,
+         paymentCash: paymentInfo.paymentCash,
+         paymentCard: paymentInfo.paymentCard,
+        
+       };
+
+       let orders = JSON.parse(localStorage.getItem('allOrders') || '[]');
+       orders.push(orderData);
+       localStorage.setItem('allOrders', JSON.stringify(orders));
+
+       alert("Bestellung abgeschlossen und gespeichert!");
+
+       // Starte neue Bestellung
+       startNewOrder();
+     }
+ 
+ 
+
+ document.addEventListener('DOMContentLoaded', function() {
+  var getraenkeTab = document.querySelector('[data-tab="getraenke"]');
+  var essenTab = document.querySelector('[data-tab="essen"]');
+   var zusatz_doTab = document.querySelector('[data-tab="zusatz_do"]');
+    var zusatz_frTab = document.querySelector('[data-tab="zusatz_fr"]');
+      var zusatz_saTab = document.querySelector('[data-tab="zusatz_sa"]');
+    var zusatz_soTab = document.querySelector('[data-tab="zusatz_so"]');
+  
+  getraenkeTab.addEventListener('click', function(event) {
+    openTab(event, 'getraenke');
+  });
+  essenTab.addEventListener('click', function(event) {
+    openTab(event, 'essen');
+  });
+    zusatz_doTab.addEventListener('click', function(event) {
+    openTab(event, 'zusatz_do');
+  });
+      zusatz_frTab.addEventListener('click', function(event) {
+    openTab(event, 'zusatz_fr');
+  });
+      zusatz_saTab.addEventListener('click', function(event) {
+    openTab(event, 'zusatz_sa');
+  });
+      zusatz_soTab.addEventListener('click', function(event) {
+    openTab(event, 'zusatz_so');
+  });
+  
+});
+
+     
+     document.addEventListener('DOMContentLoaded', () => {
+  const getraenkeContainer = document.querySelector('#getraenke .product-buttons-container');
+  const essenContainer = document.querySelector('#essen .product-buttons-container');
+  const zusatz_doContainer = document.querySelector('#zusatz_do .product-buttons-container');
+  const zusatz_frContainer = document.querySelector('#zusatz_fr .product-buttons-container');
+  const zusatz_saContainer = document.querySelector('#zusatz_sa .product-buttons-container');
+  const zusatz_soContainer = document.querySelector('#zusatz_so .product-buttons-container');
+  
+  document.addEventListener('contextmenu', event => event.preventDefault());
+       
+ 
+       
+
+       
+       
+  products.forEach(product => {
+    if (product.category === 'getraenke') {
+      createButton(product, getraenkeContainer);
+    } else if (product.category === 'essen') {
+      createButton(product, essenContainer);
+    } else if (product.category === 'zusatz_do') {
+      createButton(product, zusatz_doContainer);
+    } else if (product.category === 'zusatz_fr') {
+      createButton(product, zusatz_frContainer);
+    } else if (product.category === 'zusatz_sa') {
+      createButton(product, zusatz_saContainer);
+    } else if (product.category === 'zusatz_so') {
+      createButton(product, zusatz_soContainer);
+    }
+  });
+});
+
+</script>
+
+ <footer style="position: fixed; bottom: 0; width: 100%; text-align: center; color: #C1351D; padding: 8px; font-size: 12px; background-color: white; z-index: 1000; left: -10px;">
+     copyright @ M1Wundi
+ </footer>
+</body>
+</html>

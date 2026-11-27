@@ -1,0 +1,884 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CD0530EC2D9A65C5004C6703 /* KasseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0530EB2D9A65C5004C6703 /* KasseApp.swift */; };
+		CD0530EE2D9A65C5004C6703 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0530ED2D9A65C5004C6703 /* ContentView.swift */; };
+		CD0530F02D9A65C7004C6703 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CD0530EF2D9A65C7004C6703 /* Assets.xcassets */; };
+		CD0530F32D9A65C7004C6703 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CD0530F22D9A65C7004C6703 /* Preview Assets.xcassets */; };
+		CD0530F52D9A65C7004C6703 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0530F42D9A65C7004C6703 /* Persistence.swift */; };
+		CD0530F82D9A65C7004C6703 /* Kasse.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = CD0530F62D9A65C7004C6703 /* Kasse.xcdatamodeld */; };
+		CD0531022D9A65C8004C6703 /* KasseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0531012D9A65C8004C6703 /* KasseTests.swift */; };
+		CD05310C2D9A65C8004C6703 /* KasseUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD05310B2D9A65C8004C6703 /* KasseUITests.swift */; };
+		CD05310E2D9A65C8004C6703 /* KasseUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD05310D2D9A65C8004C6703 /* KasseUITestsLaunchTests.swift */; };
+		CD05311B2D9A671F004C6703 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD05311A2D9A671E004C6703 /* WebView.swift */; };
+		CD4F771A2DB8038000368BCC /* steak_broetchen.png in Resources */ = {isa = PBXBuildFile; fileRef = CD4F77192DB8038000368BCC /* steak_broetchen.png */; };
+		CD597C0B2DC09B410089FD0E /* kloss.png in Resources */ = {isa = PBXBuildFile; fileRef = CD597C0A2DC09B410089FD0E /* kloss.png */; };
+		CD60945E2DA3F24A00836B26 /* ciabatta_caprese.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094272DA3F24600836B26 /* ciabatta_caprese.png */; };
+		CD60945F2DA3F24A00836B26 /* geschirr-bon.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094282DA3F24600836B26 /* geschirr-bon.png */; };
+		CD6094602DA3F24A00836B26 /* bratwurst_kartoffelsalat.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094292DA3F24600836B26 /* bratwurst_kartoffelsalat.png */; };
+		CD6094612DA3F24A00836B26 /* hochzeitsessen.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60942A2DA3F24600836B26 /* hochzeitsessen.png */; };
+		CD6094622DA3F24A00836B26 /* kartoffelpuffer.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60942B2DA3F24600836B26 /* kartoffelpuffer.png */; };
+		CD6094632DA3F24A00836B26 /* veggieburger.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60942C2DA3F24600836B26 /* veggieburger.png */; };
+		CD6094642DA3F24A00836B26 /* kartoffelsalat.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60942D2DA3F24600836B26 /* kartoffelsalat.png */; };
+		CD6094652DA3F24A00836B26 /* rettich.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60942E2DA3F24600836B26 /* rettich.png */; };
+		CD6094662DA3F24A00836B26 /* fisch.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60942F2DA3F24600836B26 /* fisch.png */; };
+		CD6094672DA3F24A00836B26 /* camembert.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094302DA3F24600836B26 /* camembert.png */; };
+		CD6094682DA3F24A00836B26 /* cola.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094312DA3F24600836B26 /* cola.png */; };
+		CD6094692DA3F24A00836B26 /* haehnchen_broetchen.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094322DA3F24700836B26 /* haehnchen_broetchen.png */; };
+		CD60946A2DA3F24A00836B26 /* mettstange.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094332DA3F24700836B26 /* mettstange.png */; };
+		CD60946B2DA3F24A00836B26 /* hamburger.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094342DA3F24700836B26 /* hamburger.png */; };
+		CD60946C2DA3F24A00836B26 /* haehnchen_pommes.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094352DA3F24700836B26 /* haehnchen_pommes.png */; };
+		CD60946D2DA3F24A00836B26 /* bagel.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094362DA3F24700836B26 /* bagel.png */; };
+		CD60946E2DA3F24A00836B26 /* bratwurst_pommes.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094372DA3F24700836B26 /* bratwurst_pommes.png */; };
+		CD60946F2DA3F24A00836B26 /* jubbier.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094382DA3F24700836B26 /* jubbier.png */; };
+		CD6094702DA3F24A00836B26 /* steak_pommes.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094392DA3F24700836B26 /* steak_pommes.png */; };
+		CD6094712DA3F24A00836B26 /* fischbroetchen.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60943A2DA3F24700836B26 /* fischbroetchen.png */; };
+		CD6094722DA3F24A00836B26 /* steak_kartoffel.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60943B2DA3F24700836B26 /* steak_kartoffel.png */; };
+		CD6094732DA3F24A00836B26 /* knoedel.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60943C2DA3F24700836B26 /* knoedel.png */; };
+		CD6094742DA3F24A00836B26 /* penne_mit_linsen.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60943D2DA3F24800836B26 /* penne_mit_linsen.png */; };
+		CD6094752DA3F24A00836B26 /* gemuesenudeln.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60943E2DA3F24800836B26 /* gemuesenudeln.png */; };
+		CD6094762DA3F24A00836B26 /* hefeglas.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60943F2DA3F24800836B26 /* hefeglas.png */; };
+		CD6094772DA3F24A00836B26 /* brot.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094402DA3F24800836B26 /* brot.png */; };
+		CD6094782DA3F24A00836B26 /* steak.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094412DA3F24800836B26 /* steak.png */; };
+		CD6094792DA3F24A00836B26 /* curry_broetchen.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094422DA3F24800836B26 /* curry_broetchen.png */; };
+		CD60947A2DA3F24A00836B26 /* wasserflasche.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094432DA3F24800836B26 /* wasserflasche.png */; };
+		CD60947B2DA3F24A00836B26 /* veggie_pommes.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094442DA3F24800836B26 /* veggie_pommes.png */; };
+		CD60947C2DA3F24A00836B26 /* weisswurst.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094452DA3F24800836B26 /* weisswurst.png */; };
+		CD60947D2DA3F24A00836B26 /* weinflasche.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094462DA3F24800836B26 /* weinflasche.png */; };
+		CD60947E2DA3F24A00836B26 /* broetchen.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094472DA3F24800836B26 /* broetchen.png */; };
+		CD60947F2DA3F24A00836B26 /* weinglas.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094482DA3F24900836B26 /* weinglas.png */; };
+		CD6094802DA3F24A00836B26 /* spinatknoedel.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094492DA3F24900836B26 /* spinatknoedel.png */; };
+		CD6094812DA3F24A00836B26 /* bratwurst.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60944A2DA3F24900836B26 /* bratwurst.png */; };
+		CD6094822DA3F24A00836B26 /* currywurst.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60944B2DA3F24900836B26 /* currywurst.png */; };
+		CD6094832DA3F24A00836B26 /* curry_pommes.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60944C2DA3F24900836B26 /* curry_pommes.png */; };
+		CD6094842DA3F24A00836B26 /* forelle_kartoffel.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60944D2DA3F24900836B26 /* forelle_kartoffel.png */; };
+		CD6094852DA3F24A00836B26 /* steak_brot.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60944E2DA3F24900836B26 /* steak_brot.png */; };
+		CD6094862DA3F24A00836B26 /* ochs_vom_spiess.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60944F2DA3F24900836B26 /* ochs_vom_spiess.png */; };
+		CD6094872DA3F24A00836B26 /* bratwuerste.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094502DA3F24900836B26 /* bratwuerste.png */; };
+		CD6094882DA3F24A00836B26 /* wurst.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094512DA3F24900836B26 /* wurst.png */; };
+		CD6094892DA3F24A00836B26 /* pommes.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094522DA3F24900836B26 /* pommes.png */; };
+		CD60948A2DA3F24A00836B26 /* forelle_broetchen.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094532DA3F24900836B26 /* forelle_broetchen.png */; };
+		CD60948B2DA3F24A00836B26 /* sandwich.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094542DA3F24900836B26 /* sandwich.png */; };
+		CD60948C2DA3F24A00836B26 /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094552DA3F24A00836B26 /* logo.png */; };
+		CD60948D2DA3F24A00836B26 /* falafel.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094562DA3F24A00836B26 /* falafel.png */; };
+		CD60948E2DA3F24A00836B26 /* obatzter.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094572DA3F24A00836B26 /* obatzter.png */; };
+		CD60948F2DA3F24A00836B26 /* glas-bon.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094582DA3F24A00836B26 /* glas-bon.png */; };
+		CD6094902DA3F24A00836B26 /* wraps.png in Resources */ = {isa = PBXBuildFile; fileRef = CD6094592DA3F24A00836B26 /* wraps.png */; };
+		CD6094912DA3F24A00836B26 /* bier.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60945A2DA3F24A00836B26 /* bier.png */; };
+		CD6094922DA3F24A00836B26 /* cheeseburger.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60945B2DA3F24A00836B26 /* cheeseburger.png */; };
+		CD6094932DA3F24A00836B26 /* rettichbrot.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60945C2DA3F24A00836B26 /* rettichbrot.png */; };
+		CD6094942DA3F24A00836B26 /* haehnchen.png in Resources */ = {isa = PBXBuildFile; fileRef = CD60945D2DA3F24A00836B26 /* haehnchen.png */; };
+		CD8378A42DA57A8400216ADD /* logo2.png in Resources */ = {isa = PBXBuildFile; fileRef = CD8378A32DA57A8300216ADD /* logo2.png */; };
+		CD890D1A2DB8AF25002F1F27 /* aperol.png in Resources */ = {isa = PBXBuildFile; fileRef = CD890D192DB8AF25002F1F27 /* aperol.png */; };
+		CD9384F42D9A9D580051F4E4 /* KasseForApp.html in Resources */ = {isa = PBXBuildFile; fileRef = CD9384F32D9A9D580051F4E4 /* KasseForApp.html */; };
+		CDA2DCF72D9C33ED0010902F /* OrdersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDA2DCF62D9C33ED0010902F /* OrdersView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CD0530FE2D9A65C8004C6703 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CD0530E02D9A65C5004C6703 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CD0530E72D9A65C5004C6703;
+			remoteInfo = Kasse;
+		};
+		CD0531082D9A65C8004C6703 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CD0530E02D9A65C5004C6703 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CD0530E72D9A65C5004C6703;
+			remoteInfo = Kasse;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		CD0530E82D9A65C5004C6703 /* Kasse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kasse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD0530EB2D9A65C5004C6703 /* KasseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KasseApp.swift; sourceTree = "<group>"; };
+		CD0530ED2D9A65C5004C6703 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		CD0530EF2D9A65C7004C6703 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CD0530F22D9A65C7004C6703 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		CD0530F42D9A65C7004C6703 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		CD0530F72D9A65C7004C6703 /* Kasse.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Kasse.xcdatamodel; sourceTree = "<group>"; };
+		CD0530FD2D9A65C8004C6703 /* KasseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KasseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD0531012D9A65C8004C6703 /* KasseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KasseTests.swift; sourceTree = "<group>"; };
+		CD0531072D9A65C8004C6703 /* KasseUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KasseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD05310B2D9A65C8004C6703 /* KasseUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KasseUITests.swift; sourceTree = "<group>"; };
+		CD05310D2D9A65C8004C6703 /* KasseUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KasseUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		CD05311A2D9A671E004C6703 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
+		CD4F77192DB8038000368BCC /* steak_broetchen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = steak_broetchen.png; sourceTree = "<group>"; };
+		CD597C0A2DC09B410089FD0E /* kloss.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = kloss.png; sourceTree = "<group>"; };
+		CD6094272DA3F24600836B26 /* ciabatta_caprese.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ciabatta_caprese.png; sourceTree = "<group>"; };
+		CD6094282DA3F24600836B26 /* geschirr-bon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "geschirr-bon.png"; sourceTree = "<group>"; };
+		CD6094292DA3F24600836B26 /* bratwurst_kartoffelsalat.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bratwurst_kartoffelsalat.png; sourceTree = "<group>"; };
+		CD60942A2DA3F24600836B26 /* hochzeitsessen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = hochzeitsessen.png; sourceTree = "<group>"; };
+		CD60942B2DA3F24600836B26 /* kartoffelpuffer.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = kartoffelpuffer.png; sourceTree = "<group>"; };
+		CD60942C2DA3F24600836B26 /* veggieburger.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = veggieburger.png; sourceTree = "<group>"; };
+		CD60942D2DA3F24600836B26 /* kartoffelsalat.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = kartoffelsalat.png; sourceTree = "<group>"; };
+		CD60942E2DA3F24600836B26 /* rettich.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = rettich.png; sourceTree = "<group>"; };
+		CD60942F2DA3F24600836B26 /* fisch.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fisch.png; sourceTree = "<group>"; };
+		CD6094302DA3F24600836B26 /* camembert.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = camembert.png; sourceTree = "<group>"; };
+		CD6094312DA3F24600836B26 /* cola.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = cola.png; sourceTree = "<group>"; };
+		CD6094322DA3F24700836B26 /* haehnchen_broetchen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = haehnchen_broetchen.png; sourceTree = "<group>"; };
+		CD6094332DA3F24700836B26 /* mettstange.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mettstange.png; sourceTree = "<group>"; };
+		CD6094342DA3F24700836B26 /* hamburger.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = hamburger.png; sourceTree = "<group>"; };
+		CD6094352DA3F24700836B26 /* haehnchen_pommes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = haehnchen_pommes.png; sourceTree = "<group>"; };
+		CD6094362DA3F24700836B26 /* bagel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bagel.png; sourceTree = "<group>"; };
+		CD6094372DA3F24700836B26 /* bratwurst_pommes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bratwurst_pommes.png; sourceTree = "<group>"; };
+		CD6094382DA3F24700836B26 /* jubbier.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jubbier.png; sourceTree = "<group>"; };
+		CD6094392DA3F24700836B26 /* steak_pommes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = steak_pommes.png; sourceTree = "<group>"; };
+		CD60943A2DA3F24700836B26 /* fischbroetchen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fischbroetchen.png; sourceTree = "<group>"; };
+		CD60943B2DA3F24700836B26 /* steak_kartoffel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = steak_kartoffel.png; sourceTree = "<group>"; };
+		CD60943C2DA3F24700836B26 /* knoedel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = knoedel.png; sourceTree = "<group>"; };
+		CD60943D2DA3F24800836B26 /* penne_mit_linsen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = penne_mit_linsen.png; sourceTree = "<group>"; };
+		CD60943E2DA3F24800836B26 /* gemuesenudeln.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = gemuesenudeln.png; sourceTree = "<group>"; };
+		CD60943F2DA3F24800836B26 /* hefeglas.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = hefeglas.png; sourceTree = "<group>"; };
+		CD6094402DA3F24800836B26 /* brot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = brot.png; sourceTree = "<group>"; };
+		CD6094412DA3F24800836B26 /* steak.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = steak.png; sourceTree = "<group>"; };
+		CD6094422DA3F24800836B26 /* curry_broetchen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = curry_broetchen.png; sourceTree = "<group>"; };
+		CD6094432DA3F24800836B26 /* wasserflasche.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wasserflasche.png; sourceTree = "<group>"; };
+		CD6094442DA3F24800836B26 /* veggie_pommes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = veggie_pommes.png; sourceTree = "<group>"; };
+		CD6094452DA3F24800836B26 /* weisswurst.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = weisswurst.png; sourceTree = "<group>"; };
+		CD6094462DA3F24800836B26 /* weinflasche.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = weinflasche.png; sourceTree = "<group>"; };
+		CD6094472DA3F24800836B26 /* broetchen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = broetchen.png; sourceTree = "<group>"; };
+		CD6094482DA3F24900836B26 /* weinglas.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = weinglas.png; sourceTree = "<group>"; };
+		CD6094492DA3F24900836B26 /* spinatknoedel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = spinatknoedel.png; sourceTree = "<group>"; };
+		CD60944A2DA3F24900836B26 /* bratwurst.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bratwurst.png; sourceTree = "<group>"; };
+		CD60944B2DA3F24900836B26 /* currywurst.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = currywurst.png; sourceTree = "<group>"; };
+		CD60944C2DA3F24900836B26 /* curry_pommes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = curry_pommes.png; sourceTree = "<group>"; };
+		CD60944D2DA3F24900836B26 /* forelle_kartoffel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = forelle_kartoffel.png; sourceTree = "<group>"; };
+		CD60944E2DA3F24900836B26 /* steak_brot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = steak_brot.png; sourceTree = "<group>"; };
+		CD60944F2DA3F24900836B26 /* ochs_vom_spiess.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ochs_vom_spiess.png; sourceTree = "<group>"; };
+		CD6094502DA3F24900836B26 /* bratwuerste.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bratwuerste.png; sourceTree = "<group>"; };
+		CD6094512DA3F24900836B26 /* wurst.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wurst.png; sourceTree = "<group>"; };
+		CD6094522DA3F24900836B26 /* pommes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pommes.png; sourceTree = "<group>"; };
+		CD6094532DA3F24900836B26 /* forelle_broetchen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = forelle_broetchen.png; sourceTree = "<group>"; };
+		CD6094542DA3F24900836B26 /* sandwich.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = sandwich.png; sourceTree = "<group>"; };
+		CD6094552DA3F24A00836B26 /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo.png; sourceTree = "<group>"; };
+		CD6094562DA3F24A00836B26 /* falafel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = falafel.png; sourceTree = "<group>"; };
+		CD6094572DA3F24A00836B26 /* obatzter.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = obatzter.png; sourceTree = "<group>"; };
+		CD6094582DA3F24A00836B26 /* glas-bon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "glas-bon.png"; sourceTree = "<group>"; };
+		CD6094592DA3F24A00836B26 /* wraps.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wraps.png; sourceTree = "<group>"; };
+		CD60945A2DA3F24A00836B26 /* bier.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bier.png; sourceTree = "<group>"; };
+		CD60945B2DA3F24A00836B26 /* cheeseburger.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = cheeseburger.png; sourceTree = "<group>"; };
+		CD60945C2DA3F24A00836B26 /* rettichbrot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = rettichbrot.png; sourceTree = "<group>"; };
+		CD60945D2DA3F24A00836B26 /* haehnchen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = haehnchen.png; sourceTree = "<group>"; };
+		CD8378A32DA57A8300216ADD /* logo2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo2.png; sourceTree = "<group>"; };
+		CD890D192DB8AF25002F1F27 /* aperol.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = aperol.png; sourceTree = "<group>"; };
+		CD9384F32D9A9D580051F4E4 /* KasseForApp.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = KasseForApp.html; sourceTree = "<group>"; };
+		CDA2DCF62D9C33ED0010902F /* OrdersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersView.swift; sourceTree = "<group>"; };
+		CDA70EA42DB55472009E6D08 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CD0530E52D9A65C5004C6703 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD0530FA2D9A65C8004C6703 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD0531042D9A65C8004C6703 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CD0530DF2D9A65C5004C6703 = {
+			isa = PBXGroup;
+			children = (
+				CD9384F32D9A9D580051F4E4 /* KasseForApp.html */,
+				CD0530EA2D9A65C5004C6703 /* Kasse */,
+				CD0531002D9A65C8004C6703 /* KasseTests */,
+				CD05310A2D9A65C8004C6703 /* KasseUITests */,
+				CD0530E92D9A65C5004C6703 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CD0530E92D9A65C5004C6703 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CD0530E82D9A65C5004C6703 /* Kasse.app */,
+				CD0530FD2D9A65C8004C6703 /* KasseTests.xctest */,
+				CD0531072D9A65C8004C6703 /* KasseUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CD0530EA2D9A65C5004C6703 /* Kasse */ = {
+			isa = PBXGroup;
+			children = (
+				CDA70EA42DB55472009E6D08 /* Info.plist */,
+				CD6094202DA3ED6D00836B26 /* Images */,
+				CD0530EB2D9A65C5004C6703 /* KasseApp.swift */,
+				CD0530ED2D9A65C5004C6703 /* ContentView.swift */,
+				CDA2DCF62D9C33ED0010902F /* OrdersView.swift */,
+				CD0530EF2D9A65C7004C6703 /* Assets.xcassets */,
+				CD0530F42D9A65C7004C6703 /* Persistence.swift */,
+				CD0530F62D9A65C7004C6703 /* Kasse.xcdatamodeld */,
+				CD05311A2D9A671E004C6703 /* WebView.swift */,
+				CD0530F12D9A65C7004C6703 /* Preview Content */,
+			);
+			path = Kasse;
+			sourceTree = "<group>";
+		};
+		CD0530F12D9A65C7004C6703 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				CD0530F22D9A65C7004C6703 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		CD0531002D9A65C8004C6703 /* KasseTests */ = {
+			isa = PBXGroup;
+			children = (
+				CD0531012D9A65C8004C6703 /* KasseTests.swift */,
+			);
+			path = KasseTests;
+			sourceTree = "<group>";
+		};
+		CD05310A2D9A65C8004C6703 /* KasseUITests */ = {
+			isa = PBXGroup;
+			children = (
+				CD05310B2D9A65C8004C6703 /* KasseUITests.swift */,
+				CD05310D2D9A65C8004C6703 /* KasseUITestsLaunchTests.swift */,
+			);
+			path = KasseUITests;
+			sourceTree = "<group>";
+		};
+		CD6094202DA3ED6D00836B26 /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				CD890D192DB8AF25002F1F27 /* aperol.png */,
+				CD6094362DA3F24700836B26 /* bagel.png */,
+				CD60945A2DA3F24A00836B26 /* bier.png */,
+				CD6094502DA3F24900836B26 /* bratwuerste.png */,
+				CD6094292DA3F24600836B26 /* bratwurst_kartoffelsalat.png */,
+				CD6094372DA3F24700836B26 /* bratwurst_pommes.png */,
+				CD60944A2DA3F24900836B26 /* bratwurst.png */,
+				CD6094472DA3F24800836B26 /* broetchen.png */,
+				CD6094402DA3F24800836B26 /* brot.png */,
+				CD6094302DA3F24600836B26 /* camembert.png */,
+				CD60945B2DA3F24A00836B26 /* cheeseburger.png */,
+				CD6094272DA3F24600836B26 /* ciabatta_caprese.png */,
+				CD6094312DA3F24600836B26 /* cola.png */,
+				CD6094422DA3F24800836B26 /* curry_broetchen.png */,
+				CD60944C2DA3F24900836B26 /* curry_pommes.png */,
+				CD60944B2DA3F24900836B26 /* currywurst.png */,
+				CD6094562DA3F24A00836B26 /* falafel.png */,
+				CD60942F2DA3F24600836B26 /* fisch.png */,
+				CD60943A2DA3F24700836B26 /* fischbroetchen.png */,
+				CD6094532DA3F24900836B26 /* forelle_broetchen.png */,
+				CD60944D2DA3F24900836B26 /* forelle_kartoffel.png */,
+				CD60943E2DA3F24800836B26 /* gemuesenudeln.png */,
+				CD6094282DA3F24600836B26 /* geschirr-bon.png */,
+				CD6094582DA3F24A00836B26 /* glas-bon.png */,
+				CD6094322DA3F24700836B26 /* haehnchen_broetchen.png */,
+				CD6094352DA3F24700836B26 /* haehnchen_pommes.png */,
+				CD60945D2DA3F24A00836B26 /* haehnchen.png */,
+				CD6094342DA3F24700836B26 /* hamburger.png */,
+				CD60943F2DA3F24800836B26 /* hefeglas.png */,
+				CD60942A2DA3F24600836B26 /* hochzeitsessen.png */,
+				CD6094382DA3F24700836B26 /* jubbier.png */,
+				CD60942B2DA3F24600836B26 /* kartoffelpuffer.png */,
+				CD60942D2DA3F24600836B26 /* kartoffelsalat.png */,
+				CD60943C2DA3F24700836B26 /* knoedel.png */,
+				CD6094552DA3F24A00836B26 /* logo.png */,
+				CD8378A32DA57A8300216ADD /* logo2.png */,
+				CD6094332DA3F24700836B26 /* mettstange.png */,
+				CD6094572DA3F24A00836B26 /* obatzter.png */,
+				CD60944F2DA3F24900836B26 /* ochs_vom_spiess.png */,
+				CD597C0A2DC09B410089FD0E /* kloss.png */,
+				CD60943D2DA3F24800836B26 /* penne_mit_linsen.png */,
+				CD6094522DA3F24900836B26 /* pommes.png */,
+				CD60942E2DA3F24600836B26 /* rettich.png */,
+				CD60945C2DA3F24A00836B26 /* rettichbrot.png */,
+				CD6094542DA3F24900836B26 /* sandwich.png */,
+				CD6094492DA3F24900836B26 /* spinatknoedel.png */,
+				CD4F77192DB8038000368BCC /* steak_broetchen.png */,
+				CD60944E2DA3F24900836B26 /* steak_brot.png */,
+				CD60943B2DA3F24700836B26 /* steak_kartoffel.png */,
+				CD6094392DA3F24700836B26 /* steak_pommes.png */,
+				CD6094412DA3F24800836B26 /* steak.png */,
+				CD6094442DA3F24800836B26 /* veggie_pommes.png */,
+				CD60942C2DA3F24600836B26 /* veggieburger.png */,
+				CD6094432DA3F24800836B26 /* wasserflasche.png */,
+				CD6094462DA3F24800836B26 /* weinflasche.png */,
+				CD6094482DA3F24900836B26 /* weinglas.png */,
+				CD6094452DA3F24800836B26 /* weisswurst.png */,
+				CD6094592DA3F24A00836B26 /* wraps.png */,
+				CD6094512DA3F24900836B26 /* wurst.png */,
+			);
+			path = Images;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CD0530E72D9A65C5004C6703 /* Kasse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CD0531112D9A65C8004C6703 /* Build configuration list for PBXNativeTarget "Kasse" */;
+			buildPhases = (
+				CD0530E42D9A65C5004C6703 /* Sources */,
+				CD0530E52D9A65C5004C6703 /* Frameworks */,
+				CD0530E62D9A65C5004C6703 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Kasse;
+			productName = Kasse;
+			productReference = CD0530E82D9A65C5004C6703 /* Kasse.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CD0530FC2D9A65C8004C6703 /* KasseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CD0531142D9A65C8004C6703 /* Build configuration list for PBXNativeTarget "KasseTests" */;
+			buildPhases = (
+				CD0530F92D9A65C8004C6703 /* Sources */,
+				CD0530FA2D9A65C8004C6703 /* Frameworks */,
+				CD0530FB2D9A65C8004C6703 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CD0530FF2D9A65C8004C6703 /* PBXTargetDependency */,
+			);
+			name = KasseTests;
+			productName = KasseTests;
+			productReference = CD0530FD2D9A65C8004C6703 /* KasseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CD0531062D9A65C8004C6703 /* KasseUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CD0531172D9A65C8004C6703 /* Build configuration list for PBXNativeTarget "KasseUITests" */;
+			buildPhases = (
+				CD0531032D9A65C8004C6703 /* Sources */,
+				CD0531042D9A65C8004C6703 /* Frameworks */,
+				CD0531052D9A65C8004C6703 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CD0531092D9A65C8004C6703 /* PBXTargetDependency */,
+			);
+			name = KasseUITests;
+			productName = KasseUITests;
+			productReference = CD0531072D9A65C8004C6703 /* KasseUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CD0530E02D9A65C5004C6703 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					CD0530E72D9A65C5004C6703 = {
+						CreatedOnToolsVersion = 15.2;
+					};
+					CD0530FC2D9A65C8004C6703 = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = CD0530E72D9A65C5004C6703;
+					};
+					CD0531062D9A65C8004C6703 = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = CD0530E72D9A65C5004C6703;
+					};
+				};
+			};
+			buildConfigurationList = CD0530E32D9A65C5004C6703 /* Build configuration list for PBXProject "Kasse" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CD0530DF2D9A65C5004C6703;
+			productRefGroup = CD0530E92D9A65C5004C6703 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CD0530E72D9A65C5004C6703 /* Kasse */,
+				CD0530FC2D9A65C8004C6703 /* KasseTests */,
+				CD0531062D9A65C8004C6703 /* KasseUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CD0530E62D9A65C5004C6703 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD6094672DA3F24A00836B26 /* camembert.png in Resources */,
+				CD8378A42DA57A8400216ADD /* logo2.png in Resources */,
+				CD6094742DA3F24A00836B26 /* penne_mit_linsen.png in Resources */,
+				CD6094612DA3F24A00836B26 /* hochzeitsessen.png in Resources */,
+				CD60948A2DA3F24A00836B26 /* forelle_broetchen.png in Resources */,
+				CD6094712DA3F24A00836B26 /* fischbroetchen.png in Resources */,
+				CD60947C2DA3F24A00836B26 /* weisswurst.png in Resources */,
+				CD60947A2DA3F24A00836B26 /* wasserflasche.png in Resources */,
+				CD6094632DA3F24A00836B26 /* veggieburger.png in Resources */,
+				CD6094932DA3F24A00836B26 /* rettichbrot.png in Resources */,
+				CD6094802DA3F24A00836B26 /* spinatknoedel.png in Resources */,
+				CD60946E2DA3F24A00836B26 /* bratwurst_pommes.png in Resources */,
+				CD60948F2DA3F24A00836B26 /* glas-bon.png in Resources */,
+				CD6094702DA3F24A00836B26 /* steak_pommes.png in Resources */,
+				CD6094782DA3F24A00836B26 /* steak.png in Resources */,
+				CD60948B2DA3F24A00836B26 /* sandwich.png in Resources */,
+				CD6094722DA3F24A00836B26 /* steak_kartoffel.png in Resources */,
+				CD6094882DA3F24A00836B26 /* wurst.png in Resources */,
+				CD60948D2DA3F24A00836B26 /* falafel.png in Resources */,
+				CD60947D2DA3F24A00836B26 /* weinflasche.png in Resources */,
+				CD6094762DA3F24A00836B26 /* hefeglas.png in Resources */,
+				CD890D1A2DB8AF25002F1F27 /* aperol.png in Resources */,
+				CD6094682DA3F24A00836B26 /* cola.png in Resources */,
+				CD0530F32D9A65C7004C6703 /* Preview Assets.xcassets in Resources */,
+				CD6094662DA3F24A00836B26 /* fisch.png in Resources */,
+				CD6094942DA3F24A00836B26 /* haehnchen.png in Resources */,
+				CD6094642DA3F24A00836B26 /* kartoffelsalat.png in Resources */,
+				CD60946F2DA3F24A00836B26 /* jubbier.png in Resources */,
+				CD6094652DA3F24A00836B26 /* rettich.png in Resources */,
+				CD6094752DA3F24A00836B26 /* gemuesenudeln.png in Resources */,
+				CD60946B2DA3F24A00836B26 /* hamburger.png in Resources */,
+				CD6094772DA3F24A00836B26 /* brot.png in Resources */,
+				CD4F771A2DB8038000368BCC /* steak_broetchen.png in Resources */,
+				CD6094832DA3F24A00836B26 /* curry_pommes.png in Resources */,
+				CD60948C2DA3F24A00836B26 /* logo.png in Resources */,
+				CD60948E2DA3F24A00836B26 /* obatzter.png in Resources */,
+				CD6094602DA3F24A00836B26 /* bratwurst_kartoffelsalat.png in Resources */,
+				CD6094912DA3F24A00836B26 /* bier.png in Resources */,
+				CD0530F02D9A65C7004C6703 /* Assets.xcassets in Resources */,
+				CD6094902DA3F24A00836B26 /* wraps.png in Resources */,
+				CD6094842DA3F24A00836B26 /* forelle_kartoffel.png in Resources */,
+				CD6094822DA3F24A00836B26 /* currywurst.png in Resources */,
+				CD597C0B2DC09B410089FD0E /* kloss.png in Resources */,
+				CD60947B2DA3F24A00836B26 /* veggie_pommes.png in Resources */,
+				CD6094622DA3F24A00836B26 /* kartoffelpuffer.png in Resources */,
+				CD6094692DA3F24A00836B26 /* haehnchen_broetchen.png in Resources */,
+				CD9384F42D9A9D580051F4E4 /* KasseForApp.html in Resources */,
+				CD6094852DA3F24A00836B26 /* steak_brot.png in Resources */,
+				CD6094812DA3F24A00836B26 /* bratwurst.png in Resources */,
+				CD60947E2DA3F24A00836B26 /* broetchen.png in Resources */,
+				CD60946A2DA3F24A00836B26 /* mettstange.png in Resources */,
+				CD6094862DA3F24A00836B26 /* ochs_vom_spiess.png in Resources */,
+				CD60947F2DA3F24A00836B26 /* weinglas.png in Resources */,
+				CD60946C2DA3F24A00836B26 /* haehnchen_pommes.png in Resources */,
+				CD6094872DA3F24A00836B26 /* bratwuerste.png in Resources */,
+				CD6094732DA3F24A00836B26 /* knoedel.png in Resources */,
+				CD6094792DA3F24A00836B26 /* curry_broetchen.png in Resources */,
+				CD6094892DA3F24A00836B26 /* pommes.png in Resources */,
+				CD6094922DA3F24A00836B26 /* cheeseburger.png in Resources */,
+				CD60945F2DA3F24A00836B26 /* geschirr-bon.png in Resources */,
+				CD60945E2DA3F24A00836B26 /* ciabatta_caprese.png in Resources */,
+				CD60946D2DA3F24A00836B26 /* bagel.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD0530FB2D9A65C8004C6703 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD0531052D9A65C8004C6703 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CD0530E42D9A65C5004C6703 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD0530F52D9A65C7004C6703 /* Persistence.swift in Sources */,
+				CD05311B2D9A671F004C6703 /* WebView.swift in Sources */,
+				CD0530F82D9A65C7004C6703 /* Kasse.xcdatamodeld in Sources */,
+				CD0530EE2D9A65C5004C6703 /* ContentView.swift in Sources */,
+				CD0530EC2D9A65C5004C6703 /* KasseApp.swift in Sources */,
+				CDA2DCF72D9C33ED0010902F /* OrdersView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD0530F92D9A65C8004C6703 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD0531022D9A65C8004C6703 /* KasseTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD0531032D9A65C8004C6703 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD05310E2D9A65C8004C6703 /* KasseUITestsLaunchTests.swift in Sources */,
+				CD05310C2D9A65C8004C6703 /* KasseUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CD0530FF2D9A65C8004C6703 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CD0530E72D9A65C5004C6703 /* Kasse */;
+			targetProxy = CD0530FE2D9A65C8004C6703 /* PBXContainerItemProxy */;
+		};
+		CD0531092D9A65C8004C6703 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CD0530E72D9A65C5004C6703 /* Kasse */;
+			targetProxy = CD0531082D9A65C8004C6703 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		CD05310F2D9A65C8004C6703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		CD0531102D9A65C8004C6703 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CD0531122D9A65C8004C6703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Kasse/Preview Content\"";
+				DEVELOPMENT_TEAM = A9GUV4PPF9;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Kasse/Info.plist;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.matze.Kasse;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CD0531132D9A65C8004C6703 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Kasse/Preview Content\"";
+				DEVELOPMENT_TEAM = A9GUV4PPF9;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Kasse/Info.plist;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.matze.Kasse;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CD0531152D9A65C8004C6703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9GUV4PPF9;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = matze.KasseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kasse.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Kasse";
+			};
+			name = Debug;
+		};
+		CD0531162D9A65C8004C6703 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9GUV4PPF9;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = matze.KasseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kasse.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Kasse";
+			};
+			name = Release;
+		};
+		CD0531182D9A65C8004C6703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9GUV4PPF9;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = matze.KasseUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Kasse;
+			};
+			name = Debug;
+		};
+		CD0531192D9A65C8004C6703 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9GUV4PPF9;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = matze.KasseUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Kasse;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CD0530E32D9A65C5004C6703 /* Build configuration list for PBXProject "Kasse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CD05310F2D9A65C8004C6703 /* Debug */,
+				CD0531102D9A65C8004C6703 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CD0531112D9A65C8004C6703 /* Build configuration list for PBXNativeTarget "Kasse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CD0531122D9A65C8004C6703 /* Debug */,
+				CD0531132D9A65C8004C6703 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CD0531142D9A65C8004C6703 /* Build configuration list for PBXNativeTarget "KasseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CD0531152D9A65C8004C6703 /* Debug */,
+				CD0531162D9A65C8004C6703 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CD0531172D9A65C8004C6703 /* Build configuration list for PBXNativeTarget "KasseUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CD0531182D9A65C8004C6703 /* Debug */,
+				CD0531192D9A65C8004C6703 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		CD0530F62D9A65C7004C6703 /* Kasse.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				CD0530F72D9A65C7004C6703 /* Kasse.xcdatamodel */,
+			);
+			currentVersion = CD0530F72D9A65C7004C6703 /* Kasse.xcdatamodel */;
+			path = Kasse.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = CD0530E02D9A65C5004C6703 /* Project object */;
+}
