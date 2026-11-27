@@ -1,0 +1,747 @@
+
+html, body {
+  overscroll-behavior: none;
+  overscroll-behavior-x: none;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+
+
+/* === Grundlayout und Body === */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #d3d3d3, #a0a0a0);
+}
+
+/* === Header === */
+.header {
+  
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff; /* Hintergrundfarbe nach Bedarf anpassen */
+  z-index: 1000;    /* Damit der Header über anderen Elementen liegt */
+  
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  text-align: center;
+  padding: 8px 16px;
+  background-color: #f0f0f0;
+}
+
+.header .logo {
+  width: 9%;
+  height: auto;
+  position: absolute;
+  top: 2px;
+  left: 120px;
+  z-index: 1;
+}
+
+.header h1.gradient-text {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  font-size: 1.4em;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #0C06F7, #EF0307);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  z-index: 2;
+}
+
+/* === Main Layout === */
+.main-container {
+  display: flex;
+  height: calc(100vh - 100px); /* Passe ggf. die Headerhöhe an */
+  overflow: hidden;
+}
+
+/* === Produkt- und Bestellbereich === */
+.product-area, .order-area {
+  flex: 1 1 0%;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.product-area {
+  order: 2;
+}
+
+.order-area {
+  order: 1;
+  /* max-height: 680px;  */
+  overflow-y: auto;
+  padding: 0;
+  border-radius: 5px;
+}
+
+/* === Sticky Header für Bestelltabelle === */
+.sticky-header {
+  color: #E74C3C;
+  position: sticky;
+  top: 0;
+  background-color: #e6f0fa;
+  z-index: 10;
+  padding: 5px;
+  margin: 5px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+/* === Tabs === */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 5px;
+  justify-content: center;
+  align-items: center;
+}
+
+.tab-button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 4px 6px;
+  font-size: 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #f1f1f1;
+  color: black;
+  cursor: pointer;
+  gap: 5px;
+  transition: background-color 0.3s, color 0.3s;
+  white-space: normal;
+  /* word-break: break-word; */
+}
+
+.tab-button.active {
+  color: black;
+  background-color: #fff;
+  border-bottom: 10px solid #00008B;
+}
+
+.tab-button[data-tab="getraenke"] { background-color: #377EBF; color: white; }
+.tab-button[data-tab="essen"]     { background-color: #E74C3C; color: white; }
+.tab-button[data-tab="zusatz_do"] { background-color: #3956a4; color: white; }
+.tab-button[data-tab="zusatz_fr"] { background-color: #d1748d; color: white; }
+.tab-button[data-tab="zusatz_sa"] { background-color: #747393; color: white; }
+.tab-button[data-tab="zusatz_so"] { background-color: #de5151; color: white; }
+
+.tab-content {
+  display: none;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.tab-button.active[data-tab="getraenke"],
+.tab-button.active[data-tab="essen"],
+.tab-button.active[data-tab="zusatz_do"],
+.tab-button.active[data-tab="zusatz_fr"],
+.tab-button.active[data-tab="zusatz_sa"],
+.tab-button.active[data-tab="zusatz_so"] {
+  border-bottom: 10px solid #5A5A5A;
+}
+
+/* === Responsive Tab Content Höhe === */
+@media screen and (orientation: portrait) {
+  .tab-content { max-height: 70vh; }
+  }
+
+@media screen and (orientation: landscape) {
+  .tab-content { max-height: 70vh; }
+   }
+
+
+/* === Produkt-Buttons === */
+.product-buttons-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 5px;
+  padding: 5px;
+}
+
+.button-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 5px;
+  text-align: center;
+}
+
+.product-button {
+  width: 70px;
+  height: 60px;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+  color: #fff;
+}
+
+.product-button:hover { transform: scale(1.05); }
+
+.product-button img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 5px;
+}
+
+.button-label {
+  margin-top: 5px;
+  font-size: 12px;
+  max-width: 100px;
+  word-wrap: break-word;
+  color: black;
+}
+
+/* Produktbutton-Farben */
+.getraenke-button { background-color: #377EBF; }
+.getraenke-button:hover { background-color: #1F4D77; }
+.essen-button { background-color: #E74C3C; }
+.essen-button:hover { background-color: #C1351D; }
+.zusatz_do-button { background-color: #3956a4fa; }
+.zusatz_do-button:hover { background-color: #273c72fa; }
+.zusatz_fr-button { background-color: #d1748d; }
+.zusatz_fr-button:hover { background-color: #894e5e; }
+.zusatz_sa-button { background-color: #747393; }
+.zusatz_sa-button:hover { background-color: #444356; }
+.zusatz_so-button { background-color: #de5151; }
+.zusatz_so-button:hover { background-color: #923535; }
+
+/* === Bestelltabelle === */
+#orderTable {
+  width: 100%;
+  font-size: 0.7rem;
+  border-collapse: collapse;
+  background-color: #f8f8f8;
+  box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#orderTable thead tr {
+  position: sticky;
+  top: 40px;
+  background-color: white;
+  z-index: 9;
+}
+
+#orderTable th, #orderTable td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+#orderTable td:nth-child(3),
+#orderTable td:nth-child(4),
+#orderTable td:nth-child(5),
+#orderTable td:nth-child(6),
+#orderTable td:nth-child(7) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#summenzeile {
+    background-color: #e6f0fa;  /* === hellblau === */
+}
+
+/* === Payment-Bereich === */
+.payment-area {
+  background-color: #f0f0f0;
+  padding: 1px 10px;
+  position: fixed;
+  bottom: 35px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+}
+
+.payment-area h3 {
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+/* === Buttons === */
+.button-container {
+  display: flex;
+  font-size: 10px;   /* Schriftgröße verkleinert */
+    padding: 3px 5px;  /* Optional: Abstand anpassen */
+align-items: stretch;
+  width: 100%;
+  gap: 12px;
+}
+
+/* === Buttons “Pfandrückgabe”, “Bezahlen” und “Abschließen & Buchen” === */
+.right-buttons {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+
+.button-container button,
+#pfandModalContent button.action-btn,
+.payment-controls button {
+  padding: 5px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  background-color: #377EBF;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.button-container button:hover,
+#pfandModalContent button.action-btn:hover,
+.payment-controls button:hover {
+  background-color: #1F4D77;
+}
+
+#paymentBtn { background-color: #E74C3C; }
+#paymentBtn:hover { background-color: #C1351D; }
+.pfand-button { background-color: #C0392B; }
+.pfand-button:hover { background-color: #922B21; }
+
+.action-btn.calculate-btn {
+  background-color: #4CAF50;
+}
+.action-btn.calculate-btn:hover {
+  background-color: #45a049;
+}
+
+.confirm-btn { background-color: #4CAF50; }
+
+
+
+
+/* === Highlight-Elemente === */
+.highlight-amount {
+  background-color: #FFCCCB;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  border: 2px solid #FFB6C1;
+}
+.highlight-amount2 {
+  background-color: white;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  border: 2px solid #A7C7E7;
+  margin: 0 0px;
+}
+
+/* === Pfand Modal === */
+
+.modal-title {
+  width: 100%;
+  text-align: center;
+}
+
+
+#pfandModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#pfandModalContent {
+  width: 420px;
+  max-width: 420px;
+  height: 540px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  background-color: #f8f8f8;
+  margin-left: 50vw;
+}
+
+.pfand-items {
+  display: grid;
+  gap: 5px;
+}
+
+.pfand-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1px;
+  padding: 2px;
+  background-color: #fff;
+  border-radius: 5px;
+}
+
+.quantity-input {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.quantity-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 0; /* Kein zusätzliches Padding */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.quantity-btn.minus { background-color: #E74C3C; color: white; }
+.quantity-btn.minus:hover { background-color: #C1351D; }
+.quantity-btn.plus { background-color: #377EBF; color: white; }
+.quantity-btn.plus:hover { background-color: #1F4D77; }
+
+.quantity-input input[type="number"] {
+  width: 50px;
+  height: 40px;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* === Payment Dialog === */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(0,0,0,0.1); /* Sichtbare Abdunklung */
+  z-index: 9998;
+  /*  backdrop-filter: blur(2px);  Optional: Unschärfe-Effekt */
+}
+
+
+
+.payment-dialog {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  z-index: 9999;
+  width: 360px;
+  margin-left: 25vw;
+}
+
+.payment-header {
+  text-align: center;
+  margin-top: 0;         /* Abstand nach oben minimieren */
+  margin-bottom: 0px;   /* Abstand nach unten wie gewünscht */
+}
+
+
+.payment-display {
+  background-color: #e6f0fa;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  font-size: 1.1em;
+  border: 2px solid #377EBF; /* hellblauer Rahmen */
+}
+
+.payment-summary {
+  display: flex;
+  flex-wrap: wrap; /* Zeilenumbruch erlauben */
+  justify-content: space-between;
+  align-items: flex-start;
+  border: 2px solid #377EBF;
+  border-radius: 8px;
+  padding: 10px 8px; /* Weniger horizontaler Abstand */
+  margin: 12px 0;
+  background: #f7fafc;
+  gap: 8px; /* Weniger Abstand zwischen den Angaben */
+  font-size: 1.05em; /* Optional: etwas kleiner */
+}
+
+.payment-summary div {
+  min-width: 90px;   /* Weniger Mindestbreite */
+  max-width: 120px;  /* Optional: maximale Breite */
+  flex: 1 1 0;
+  text-align: center;
+  word-break: break-word;
+}
+
+
+
+.payment-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 50px; /* optional für etwas Abstand zwischen Label und Feld */
+}
+
+
+.payment-row input {
+  margin-right: 10px;
+  width: 80px;
+  text-align: left;
+}
+
+
+
+
+.anwahl-label {
+  display: block;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: background 0.2s;
+  color: #222; /* normale Schriftfarbe */
+  background: transparent; /* kein Hintergrund für nicht aktive */
+  font-size: 1.1em; /* Beispiel: 10% größer als Standard */
+  border: 2px solid #377EBF; /* hellblauer Rahmen */
+
+}
+
+.anwahl-label.active {
+  color: #fff;
+  background: #e53935;
+  border: 2px solid #b71c1c; /* dunklerer roter Rahmen */
+}
+
+
+
+
+.numpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 3px;       /* Zeilenabstand */
+  column-gap: 0px;    /* Spaltenabstand */
+  margin-bottom: 15px;
+  margin-left: -5px;
+  justify-items: center;   /* Zentriert die Buttons in jeder Zelle horizontal */
+  align-items: center;     /* Zentriert die Buttons in jeder Zelle vertikal */
+  justify-content: center; /* Zentriert das gesamte Grid im Container */
+  align-content: center;   /* Zentriert das gesamte Grid vertikal im Container */
+}
+
+.numpad-btn {
+    border: 2px solid #377EBF;    /* hellblauer, gut sichtbarer Rahmen */
+  border-radius: 6px;          /* Optional: abgerundete Ecken */
+  background: #e6f0fa;            /* Hellblau Hintergrund */
+  color: #222;
+  font-size: 1.2em;
+  padding: 12px 0;
+  width: 80px;                 /* Einheitliche Breite */
+  margin: 0;          /* Kein zusätzlicher Außenabstand */
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.numpad-btn:active,
+.numpad-btn:focus {
+  border-color: #e53935;       /* Beim Drücken/Focus rot umranden */
+  background: #ffeaea;
+}
+
+
+
+.payment-controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+input[type="number"], input[type="text"] {
+  text-align: right;
+  height: 36px;
+  line-height: 36px;
+  margin-left: 8px;
+  margin-bottom: 8px;
+  width: 80px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0 8px;
+  font-size: 20px;
+}
+
+/* Entfernt die Pfeile für Zahleneingaben */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+
+/* === Druckansicht === */
+@media print {
+  @page {
+    margin: 0 !important;
+    size: 58mm auto;
+  }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: monospace, Arial, sans-serif !important;
+    font-size: 10pt !important;
+    background: transparent !important;
+    color: #000 !important;
+    width: 100%;
+    max-width: 58mm;
+  }
+  body {
+    padding: 1mm !important;
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .header, .header *, #orderTable, #orderTable * {
+    visibility: visible !important;
+  }
+  .header {
+    background: none !important;
+    text-align: center !important;
+    margin-bottom: 2mm !important;
+    border-bottom: 1px solid #000 !important;
+    padding-bottom: 2mm !important;
+    position: static !important;
+  }
+  .header .logo {
+    display: none !important;
+  }
+  #orderTable {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 0 !important;
+    font-size: 9pt !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+  }
+  #orderTable th, #orderTable td {
+    border: 1px solid #000 !important;
+    padding: 1mm 2mm !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    background: transparent !important;
+  }
+  #orderTable th {
+    font-weight: bold !important;
+    font-size: 10pt !important;
+    border-bottom: 2px solid #000 !important;
+    background: transparent !important;
+  }
+  #summenzeile, #orderTable .summenzeile {
+    background: none !important;
+    font-weight: bold !important;
+    border-top: 2px solid #000 !important;
+  }
+  .product-buttons-container,
+  .button-container,
+  #pfandModal,
+  .footer-bar,
+  .right-buttons,
+  .highlight-amount,
+  .highlight-amount2,
+  .payment-area,
+  .tabs,
+  .tab-content,
+  .main-container,
+  .modal-title,
+  .overlay,
+  .payment-dialog,
+  .payment-header,
+  .payment-display,
+  .payment-summary,
+  .payment-row,
+  .anwahl-label,
+  .numpad-grid,
+  .numpad-btn,
+  .payment-controls,
+  .hidden {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  img, svg {
+    display: none !important;
+  }
+  * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  #orderTable {
+    page-break-inside: avoid !important;
+  }
+  #orderTable thead {
+    display: table-header-group !important;
+  }
+  #orderTable tr.summenzeile td {
+    font-weight: bold !important;
+    border-top: 2px solid #000 !important;
+  }
+  
+  
+}
+
+
+
+#newCustomerBtn {
+  background-color: #f44336; /* kräftiges Rot */
+  color: white;              /* weiße Schrift */
+  border: none;
+  border-radius: 5px;        /* optional: abgerundete Ecken */
+  padding: 5px 20px;        /* optional: Größe des Buttons */
+  cursor: pointer;
+}
+#newCustomerBtn:hover {
+  background-color: #b71c1c; /* dunkleres Rot beim Überfahren */
+}
+
+
+
+/* === im Pfandmodal wird "Berechnen" zentriert === */
+.button-group {
+  display: flex;
+  justify-content: center;
+  margin-top: 75px;
+}
+
+
+/* === Sonstiges === */
+.hidden { display: none; }
+.footer-message i {
+  margin-right: 5px;
+  font-size: 14px;
+  color: #101A4B;
+}
+
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #C1351D;
+  padding: 8px;
+  font-size: 12px;
+  background-color: #e6f0fa;
+  z-index: 1000;
+}
